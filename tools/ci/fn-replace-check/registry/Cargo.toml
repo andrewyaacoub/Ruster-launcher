@@ -5,5 +5,5 @@ edition = "2024"
 publish = false
 
 [dependencies]
-horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+ruster-mod-api = { path = ".ruster/sdk/api/crates/ruster-mod-api" }
 itoa = "1"

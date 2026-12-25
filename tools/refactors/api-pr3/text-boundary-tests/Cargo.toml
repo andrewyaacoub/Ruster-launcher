@@ -7,7 +7,7 @@ publish = false
 [workspace]
 
 [dependencies]
-horizon-core = { path = "../../../../crates/horizon-core" }
-horizon-client-core = { path = "../../../../crates/horizon-client-core" }
-mod_api = { package = "horizon-mod-api", path = "../../../../crates/horizon-mod-api" }
+ruster-core = { path = "../../../../crates/ruster-core" }
+ruster-client-core = { path = "../../../../crates/ruster-client-core" }
+mod_api = { package = "ruster-mod-api", path = "../../../../crates/ruster-mod-api" }
 serde_json = "1"

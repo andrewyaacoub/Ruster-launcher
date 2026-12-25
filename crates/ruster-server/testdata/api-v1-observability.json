@@ -1,0 +1,129 @@
+{
+  "status_stopped": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": {
+      "phase": "stopped",
+      "version": "0.1.0",
+      "pid": "<dynamic>",
+      "uptime_seconds": "<dynamic>",
+      "engine_pid": null,
+      "engine_uptime_seconds": null,
+      "crashes": 2,
+      "last_crash": "exit status: 1",
+      "sample": {
+        "t": 200,
+        "rss_bytes": 536870912,
+        "cpu_percent": 12.5,
+        "game": {
+          "tps": 19.9,
+          "target_tps": 20.0,
+          "mspt": { "average": 8.25, "p50": 7.0, "p95": 12.5, "p99": 18.0 },
+          "players": [{ "name": "Alex" }, { "name": "Steve" }],
+          "max_players": 20,
+          "chunks": 321
+        }
+      },
+      "update": null
+    }
+  },
+  "logs_all": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": { "next": 2, "lines": ["first line", "second line"] }
+  },
+  "logs_since": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": { "next": 2, "lines": ["second line"] }
+  },
+  "logs_invalid_since": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": { "next": 2, "lines": ["first line", "second line"] }
+  },
+  "metrics_all": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": {
+      "samples": [
+        { "t": 100, "game": { "tps": 20.0 } },
+        {
+          "t": 200,
+          "rss_bytes": 536870912,
+          "cpu_percent": 12.5,
+          "game": {
+            "tps": 19.9,
+            "target_tps": 20.0,
+            "mspt": { "average": 8.25, "p50": 7.0, "p95": 12.5, "p99": 18.0 },
+            "players": [{ "name": "Alex" }, { "name": "Steve" }],
+            "max_players": 20,
+            "chunks": 321
+          }
+        }
+      ]
+    }
+  },
+  "metrics_since": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": {
+      "samples": [
+        {
+          "t": 200,
+          "rss_bytes": 536870912,
+          "cpu_percent": 12.5,
+          "game": {
+            "tps": 19.9,
+            "target_tps": 20.0,
+            "mspt": { "average": 8.25, "p50": 7.0, "p95": 12.5, "p99": 18.0 },
+            "players": [{ "name": "Alex" }, { "name": "Steve" }],
+            "max_players": 20,
+            "chunks": 321
+          }
+        }
+      ]
+    }
+  },
+  "metrics_invalid_since": {
+    "status": 200,
+    "content_type": "application/json",
+    "headers": [],
+    "body": {
+      "samples": [
+        { "t": 100, "game": { "tps": 20.0 } },
+        {
+          "t": 200,
+          "rss_bytes": 536870912,
+          "cpu_percent": 12.5,
+          "game": {
+            "tps": 19.9,
+            "target_tps": 20.0,
+            "mspt": { "average": 8.25, "p50": 7.0, "p95": 12.5, "p99": 18.0 },
+            "players": [{ "name": "Alex" }, { "name": "Steve" }],
+            "max_players": 20,
+            "chunks": 321
+          }
+        }
+      ]
+    }
+  },
+  "prometheus_stopped": {
+    "status": 200,
+    "content_type": "text/plain; version=0.0.4",
+    "headers": [],
+    "body": "# HELP ruster_up 1 while the game runs and answers\n# TYPE ruster_up gauge\nruster_up 0\n# HELP ruster_supervisor_uptime_seconds Seconds since ruster-server started\n# TYPE ruster_supervisor_uptime_seconds gauge\nruster_supervisor_uptime_seconds <dynamic>\n# HELP ruster_crashes Game crashes since ruster-server started\n# TYPE ruster_crashes gauge\nruster_crashes 2\n# HELP ruster_tps Ticks per second over the last 5 seconds\n# TYPE ruster_tps gauge\nruster_tps 19.9\n# HELP ruster_tps_target The tick rate the game aims for (/tick rate)\n# TYPE ruster_tps_target gauge\nruster_tps_target 20\n# HELP ruster_mspt Milliseconds per tick: the average and the percentiles /tick query reports\n# TYPE ruster_mspt gauge\nruster_mspt{stat=\"average\"} 8.25\nruster_mspt{stat=\"p50\"} 7\nruster_mspt{stat=\"p95\"} 12.5\nruster_mspt{stat=\"p99\"} 18\n# HELP ruster_players_online Players online\n# TYPE ruster_players_online gauge\nruster_players_online 2\n# HELP ruster_players_max max-players\n# TYPE ruster_players_max gauge\nruster_players_max 20\n# HELP ruster_chunks_loaded Chunks loaded\n# TYPE ruster_chunks_loaded gauge\nruster_chunks_loaded 321\n# HELP ruster_memory_rss_bytes The game process's resident memory\n# TYPE ruster_memory_rss_bytes gauge\nruster_memory_rss_bytes 536870912\n# HELP ruster_cpu_percent The game process's CPU use (100 = one core)\n# TYPE ruster_cpu_percent gauge\nruster_cpu_percent 12.5\n"
+  },
+  "prometheus_running": {
+    "status": 200,
+    "content_type": "text/plain; version=0.0.4",
+    "headers": [],
+    "body": "# HELP ruster_up 1 while the game runs and answers\n# TYPE ruster_up gauge\nruster_up 1\n# HELP ruster_supervisor_uptime_seconds Seconds since ruster-server started\n# TYPE ruster_supervisor_uptime_seconds gauge\nruster_supervisor_uptime_seconds <dynamic>\n# HELP ruster_crashes Game crashes since ruster-server started\n# TYPE ruster_crashes gauge\nruster_crashes 2\n# HELP ruster_tps Ticks per second over the last 5 seconds\n# TYPE ruster_tps gauge\nruster_tps 19.9\n# HELP ruster_tps_target The tick rate the game aims for (/tick rate)\n# TYPE ruster_tps_target gauge\nruster_tps_target 20\n# HELP ruster_mspt Milliseconds per tick: the average and the percentiles /tick query reports\n# TYPE ruster_mspt gauge\nruster_mspt{stat=\"average\"} 8.25\nruster_mspt{stat=\"p50\"} 7\nruster_mspt{stat=\"p95\"} 12.5\nruster_mspt{stat=\"p99\"} 18\n# HELP ruster_players_online Players online\n# TYPE ruster_players_online gauge\nruster_players_online 2\n# HELP ruster_players_max max-players\n# TYPE ruster_players_max gauge\nruster_players_max 20\n# HELP ruster_chunks_loaded Chunks loaded\n# TYPE ruster_chunks_loaded gauge\nruster_chunks_loaded 321\n# HELP ruster_memory_rss_bytes The game process's resident memory\n# TYPE ruster_memory_rss_bytes gauge\nruster_memory_rss_bytes 536870912\n# HELP ruster_cpu_percent The game process's CPU use (100 = one core)\n# TYPE ruster_cpu_percent gauge\nruster_cpu_percent 12.5\n"
+  }
+}

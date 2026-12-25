@@ -1,0 +1,23 @@
+[package]
+name = "ruster-mod-dimension-game"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The game with a native mod that adds levels, for tools/mod_dimensions_e2e.py"
+
+[dependencies]
+ruster-client = { path = "../ruster-client" }
+ruster-mod-api = { path = "../ruster-mod-api" }
+ruster-mod-package = { path = "../ruster-mod-package", default-features = false, features = ["index"] }
+log = "0.4"
+
+ruster-mod-host = { path = "../ruster-mod-host" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ruster-mod-wasm = { path = "../ruster-mod-wasm", features = ["runtime-fixture"] }
+tempfile = "3"
+wat = "1.261"

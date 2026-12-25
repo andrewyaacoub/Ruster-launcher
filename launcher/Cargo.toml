@@ -1,15 +1,15 @@
 [package]
-name = "horizon-launcher"
+name = "ruster-launcher"
 version = "0.2.0"
 edition = "2021"
 license = "MIT"
-description = "Downloads, prepares and starts Horizon builds"
+description = "Downloads, prepares and starts Ruster builds"
 
 [workspace]
 
 [dependencies]
-horizon-mod-point-emit = { path = "../crates/horizon-mod-point-emit" }
-horizon-addresses = { path = "../crates/horizon-addresses" }
+ruster-mod-point-emit = { path = "../crates/ruster-mod-point-emit" }
+ruster-addresses = { path = "../crates/ruster-addresses" }
 # Reads the object members out of the mods' rlibs for the API route's C link (`native_mods/api_route.rs`).
 object = { version = "0.39", default-features = false, features = ["read_core", "archive", "pe", "std"] }
 # The catalog and mod-owned trait injections share their generation rules.
@@ -47,31 +47,31 @@ dirs = "5"
 sys-locale = "0.3"
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
-horizon-core = { path = "../crates/horizon-core" }
-horizon-server-launch = { path = "../crates/horizon-server-launch" }
-horizon-prepare = { path = "../crates/horizon-prepare" }
-horizon-system = { path = "../crates/horizon-system" }
-horizon-protocol = { path = "../crates/horizon-protocol" }
-horizon-theme = { path = "../crates/horizon-theme" }
+ruster-core = { path = "../crates/ruster-core" }
+ruster-server-launch = { path = "../crates/ruster-server-launch" }
+ruster-prepare = { path = "../crates/ruster-prepare" }
+ruster-system = { path = "../crates/ruster-system" }
+ruster-protocol = { path = "../crates/ruster-protocol" }
+ruster-theme = { path = "../crates/ruster-theme" }
 # The engine, through the platform's public API (docs/layers.md): the pinned version, No AI, the preparer,
 # level.dat and servers.dat (the worlds and server lists of instances), and the official server's SRV record.
-horizon-platform = { path = "../crates/horizon-platform", features = ["prepare", "protocol", "world", "mod-build"] }
-horizon-cosmetics = { path = "../crates/horizon-cosmetics" }
+ruster-platform = { path = "../crates/ruster-platform", features = ["prepare", "protocol", "world", "mod-build"] }
+ruster-cosmetics = { path = "../crates/ruster-cosmetics" }
 glam = "0.30"
-# `horizon-launcher mcp`: the Model Context Protocol, shared with horizon-ctl and horizon-server.
-horizon-mcp = { path = "../crates/horizon-mcp" }
+# `ruster-launcher mcp`: the Model Context Protocol, shared with ruster-ctl and ruster-server.
+ruster-mcp = { path = "../crates/ruster-mcp" }
 # Join a friend: invite codes (the game does the joining).
-horizon-friends = { path = "../crates/horizon-friends" }
+ruster-friends = { path = "../crates/ruster-friends" }
 # Import modpack: the porting pipeline, run on the player's own files (docs/modpacks.md).
-horizon-port-pack = { path = "../crates/horizon-port-pack" }
-# Horizon's mod registry: its index and the checks a download passes before install.
-horizon-mod-package = { path = "../crates/horizon-mod-package", features = ["index", "prebuilt", "runtime-process"] }
+ruster-port-pack = { path = "../crates/ruster-port-pack" }
+# Ruster's mod registry: its index and the checks a download passes before install.
+ruster-mod-package = { path = "../crates/ruster-mod-package", features = ["index", "prebuilt", "runtime-process"] }
 # Use the game's manifest validation for native shader identities.
-horizon-shader-api = { path = "../crates/horizon-shader-api" }
+ruster-shader-api = { path = "../crates/ruster-shader-api" }
 # Signed updates: archives are checked against the release's signed checksums (docs/security.md).
-horizon-release-sign = { path = "../crates/horizon-release-sign" }
+ruster-release-sign = { path = "../crates/ruster-release-sign" }
 # Opt-in data collection: the consent, the outbox and its upload (docs/telemetry.md).
-horizon-telemetry = { path = "../crates/horizon-telemetry" }
+ruster-telemetry = { path = "../crates/ruster-telemetry" }
 # Deleting a world moves it to the system's trash
 trash = "5"
 # Backup names carry the local time, as vanilla's do
@@ -123,8 +123,8 @@ winresource = "0.1"
 
 [dev-dependencies]
 # The mod inventory's `Side` in tests (`mod_api::Side`, which the launcher does not depend on).
-horizon-mod-vocab = { path = "../crates/horizon-mod-vocab" }
-horizon-mod-api-gen = { path = "../crates/horizon-mod-api-gen", features = ["listener-fixture"] }
+ruster-mod-vocab = { path = "../crates/ruster-mod-vocab" }
+ruster-mod-api-gen = { path = "../crates/ruster-mod-api-gen", features = ["listener-fixture"] }
 libc = "0.2"
 # Tokenize source strings for the translation completeness test, including multiline calls.
 syn = "2"

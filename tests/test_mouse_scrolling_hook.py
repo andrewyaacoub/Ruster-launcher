@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class MouseScrollingHookTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("rustc"), "requires Rust")
     def test_axes_accumulation_context_gates_and_cancellation(self):
-        source = "".join((ROOT / "crates/horizon-client/src" / path).read_text(encoding="utf-8")
+        source = "".join((ROOT / "crates/ruster-client/src" / path).read_text(encoding="utf-8")
                          for path in ("game/interface/play_input.rs", "game/runtime/window_handler.rs", "game.rs"))
         start = source.index("                    let (raw_x, raw_y) = match delta")
         normalize = source[start:source.index("                    // ScreenEvent.MouseScrolled.Pre", start)]
@@ -26,7 +26,7 @@ use std::collections::HashSet;
 const MOBILE_PLATFORM: bool = false;
 #[allow(dead_code)]
 #[path = "MOUSE_PATH"] mod mouse;
-mod horizon_client { pub mod mouse { pub use crate::mouse::*; } }
+mod ruster_client { pub mod mouse { pub use crate::mouse::*; } }
 #[derive(Clone, Copy, PartialEq, Eq, Hash)] enum MouseButton { Left, Middle, Right }
 #[derive(Clone, Copy, PartialEq)] enum Screen { Playing, Other }
 #[derive(Clone, Copy)] struct Point { x: f64, y: f64 }
@@ -52,7 +52,7 @@ impl Game {
     fn screen_over_playing(&self) -> bool { self.overlay }
     fn spectator(&self) -> bool { self.spectator }
     fn spectator_scroll(&mut self, steps: i32) { self.menu_scrolls.push(steps); }
-    // Starling's old wheel hook (game/starling/native_compat.rs): a claim keeps the steps from the hotbar.
+    // Ruster's old wheel hook (game/ruster/native_compat.rs): a claim keeps the steps from the hotbar.
     fn native_wheel_event(&mut self, steps: f32) -> bool { self.wheels.push(steps); self.claim }
     fn native_mouse_scrolling(&mut self, scroll: [f64;2], accumulated: [i32;2], buttons: [bool;3],
         cursor: [f32;2], modifiers: u32, canceled: &mut bool) {
@@ -123,7 +123,7 @@ fn gameplay_gates() {
         assert_eq!(game.selected, 4);
     }
 }
-""".replace("MOUSE_PATH", (ROOT / "crates/horizon-client-input/src/mouse.rs").as_posix()).replace("NORMALIZE", normalize).replace("HOTBAR", hotbar).replace("DISPATCH", dispatch)
+""".replace("MOUSE_PATH", (ROOT / "crates/ruster-client-input/src/mouse.rs").as_posix()).replace("NORMALIZE", normalize).replace("HOTBAR", hotbar).replace("DISPATCH", dispatch)
         with tempfile.TemporaryDirectory() as folder:
             src, exe = Path(folder) / "scroll.rs", Path(folder) / "scroll.exe"
             src.write_text(fixture, encoding="utf-8")

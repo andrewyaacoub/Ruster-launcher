@@ -1,0 +1,17 @@
+[package]
+name = "ruster-hot-paths-game"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The game as tools/hot_paths.py measures it: ruster-game's entry, and on request one native mod that listens to the hooks the benchmark fires"
+
+[dependencies]
+ruster-client = { path = "../ruster-client", default-features = false }
+ruster-guest-stack = { path = "../ruster-guest-stack" }
+ruster-mod-api = { path = "../ruster-mod-api" }
+ruster-mod-host = { path = "../ruster-mod-host", default-features = false }
+ruster-mod-package = { path = "../ruster-mod-package", default-features = false, features = ["index"] }
+
+[lints]
+workspace = true

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mods:
-        description: Ids of the Horizon catalog's native mods to build beside the APK, separated by spaces
+        description: Ids of the Ruster catalog's native mods to build beside the APK, separated by spaces
         required: false
         default: accelerateddecay cloudglass
       profile:
@@ -124,7 +124,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/android-native-sdk' }}
       - name: Unpack the debug key
         env:
-          KEYSTORE: ${{ secrets.STARLING_DEBUG_KEYSTORE_BASE64 }}
+          KEYSTORE: ${{ secrets.RUSTER_DEBUG_KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE" || exit 0
           mkdir -p target/android
@@ -134,11 +134,11 @@ jobs:
       - name: Build the APK
         env:
           RUSTFLAGS: -C prefer-dynamic
-          HORIZON_ANDROID_KEY_ALIAS: horizon-debug
+          RUSTER_ANDROID_KEY_ALIAS: ruster-debug
         run: |
           python packaging/android/build_apk.py --abi arm64-v8a --profile "$PROFILE" --preview
           # The game's libraries as the APK has them, to check the mods' build leaves them as they are.
-          (cd "target/aarch64-linux-android/$PROFILE" && sha256sum libhorizon_android.so deps/lib*.so) > "$RUNNER_TEMP/game.sha256"
+          (cd "target/aarch64-linux-android/$PROFILE" && sha256sum libruster_android.so deps/lib*.so) > "$RUNNER_TEMP/game.sha256"
       - name: Fetch the catalog's packages of the mods
         run: |
           mkdir -p "$RUNNER_TEMP/hmods"
@@ -175,8 +175,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: starling-preview-dylib-arm64-v8a
-          path: target/android/starling-*.apk
+          name: ruster-preview-dylib-arm64-v8a
+          path: target/android/ruster-*.apk
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
@@ -190,9 +190,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           short=${GITHUB_SHA:0:10}
-          apk="$RUNNER_TEMP/starling-preview-nightly-$short-arm64-v8a.apk"
-          cp target/android/starling-*-arm64-v8a.apk "$apk"
+          apk="$RUNNER_TEMP/ruster-preview-nightly-$short-arm64-v8a.apk"
+          cp target/android/ruster-*-arm64-v8a.apk "$apk"
           gh release create "nightly-$short" "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Starling Preview nightly $(date -u +%Y-%m-%d) · $short (native mods)" \
-            --notes "Starling Preview built from $GITHUB_SHA with the game as Rust libraries ($PROFILE profile), so native mods from Horizon's catalog load beside it. arm64-v8a only."
+            --title "Ruster Preview nightly $(date -u +%Y-%m-%d) · $short (native mods)" \
+            --notes "Ruster Preview built from $GITHUB_SHA with the game as Rust libraries ($PROFILE profile), so native mods from Ruster's catalog load beside it. arm64-v8a only."
           echo "APK: https://github.com/$GITHUB_REPOSITORY/releases/download/nightly-$short/$(basename "$apk")"

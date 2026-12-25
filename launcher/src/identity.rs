@@ -1,37 +1,37 @@
 //! Repository-selected identity. An upstream build retains its original namespaces.
 macro_rules! identity {
     ($($name:ident: $upstream:literal => $fork:literal),* $(,)?) => {$ (
-        pub const $name: &str = if cfg!(horizon_fork_launcher) { $fork } else { $upstream };
+        pub const $name: &str = if cfg!(ruster_fork_launcher) { $fork } else { $upstream };
     )*};
 }
 identity! {
-    VERSION_PREFIX: "horizon-launcher " => "horizon-fork-launcher ",
-    DESKTOP_ENTRY: "horizon-launcher.desktop" => "io.github.arismoko.horizonfork.launcher.desktop",
-    WINDOW_TITLE: "Horizon" => "Horizon Fork Launcher (arismoko)",
-    QUIT_LABEL: "Quit Horizon Launcher" => "Quit Horizon Fork Launcher (arismoko)",
-    DISPLAY_NAME: "Horizon Launcher" => "Horizon Fork Launcher (arismoko)",
-    EXECUTABLE: "horizon-launcher" => "horizon-fork-launcher",
-    WINDOWS_EXECUTABLE: "horizon-launcher.exe" => "horizon-fork-launcher.exe",
-    WINDOWS_EXECUTABLE_PREFIX: "horizon-launcher.exe." => "horizon-fork-launcher.exe.",
-    APP_ID: "horizon-launcher" => "io.github.arismoko.horizonfork.launcher",
-    KEYCHAIN_SERVICE: "dev.playhorizon.launcher" => "io.github.arismoko.horizonfork.launcher",
-    LOCATION_FOLDER: "horizon-launcher-location" => "horizon-fork-arismoko-location",
-    LAUNCHER_FOLDER: "horizon-launcher" => "horizon-fork-arismoko/launcher",
-    GAME_FOLDER: "horizon" => "horizon-fork-arismoko/game",
-    PUBLISHER: "Horizon" => "arismoko",
-    UNINSTALL_KEY: "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HorizonLauncher" => "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ArismokoHorizonForkLauncher",
-    INSTALL_KEY: "Software\\Horizon\\Launcher" => "Software\\ArismokoHorizonFork\\Launcher",
-    REGISTRY_PARENT: "Software\\Horizon" => "Software\\ArismokoHorizonFork",
-    UNINSTALL_PREFIX: "horizon-launcher-uninstall-" => "horizon-fork-launcher-uninstall-",
-    SETUP_PREFIX: "horizon-launcher-setup" => "horizon-fork-launcher-setup",
-    PROCESS_FILTER: "IMAGENAME eq horizon-launcher.exe" => "IMAGENAME eq horizon-fork-launcher.exe",
+    VERSION_PREFIX: "ruster-launcher " => "ruster-fork-launcher ",
+    DESKTOP_ENTRY: "ruster-launcher.desktop" => "io.github.arismoko.rusterfork.launcher.desktop",
+    WINDOW_TITLE: "Ruster" => "Ruster Fork Launcher (arismoko)",
+    QUIT_LABEL: "Quit Ruster Launcher" => "Quit Ruster Fork Launcher (arismoko)",
+    DISPLAY_NAME: "Ruster Launcher" => "Ruster Fork Launcher (arismoko)",
+    EXECUTABLE: "ruster-launcher" => "ruster-fork-launcher",
+    WINDOWS_EXECUTABLE: "ruster-launcher.exe" => "ruster-fork-launcher.exe",
+    WINDOWS_EXECUTABLE_PREFIX: "ruster-launcher.exe." => "ruster-fork-launcher.exe.",
+    APP_ID: "ruster-launcher" => "io.github.arismoko.rusterfork.launcher",
+    KEYCHAIN_SERVICE: "dev.playhorizon.launcher" => "io.github.arismoko.rusterfork.launcher",
+    LOCATION_FOLDER: "ruster-launcher-location" => "ruster-fork-arismoko-location",
+    LAUNCHER_FOLDER: "ruster-launcher" => "ruster-fork-arismoko/launcher",
+    GAME_FOLDER: "ruster" => "ruster-fork-arismoko/game",
+    PUBLISHER: "Ruster" => "arismoko",
+    UNINSTALL_KEY: "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\RusterLauncher" => "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ArismokoRusterForkLauncher",
+    INSTALL_KEY: "Software\\Ruster\\Launcher" => "Software\\ArismokoRusterFork\\Launcher",
+    REGISTRY_PARENT: "Software\\Ruster" => "Software\\ArismokoRusterFork",
+    UNINSTALL_PREFIX: "ruster-launcher-uninstall-" => "ruster-fork-launcher-uninstall-",
+    SETUP_PREFIX: "ruster-launcher-setup" => "ruster-fork-launcher-setup",
+    PROCESS_FILTER: "IMAGENAME eq ruster-launcher.exe" => "IMAGENAME eq ruster-fork-launcher.exe",
 }
 
 /// Product home used by the Windows installer's About link.
-pub const ABOUT_URL: &str = if cfg!(horizon_fork_launcher) {
-    horizon_addresses::FORK_LAUNCHER_ABOUT
+pub const ABOUT_URL: &str = if cfg!(ruster_fork_launcher) {
+    ruster_addresses::FORK_LAUNCHER_ABOUT
 } else {
-    horizon_addresses::LAUNCHER_ABOUT
+    ruster_addresses::LAUNCHER_ABOUT
 };
 
 /// The complete launcher-owned suffix, not just a generic leaf selected by an override.
@@ -62,16 +62,16 @@ mod tests {
         assert!(owns_launcher_data_dir(
             &profile.join(LAUNCHER_FOLDER.to_ascii_uppercase())
         ));
-        let other = if cfg!(horizon_fork_launcher) {
-            "horizon-launcher"
+        let other = if cfg!(ruster_fork_launcher) {
+            "ruster-launcher"
         } else {
-            "horizon-fork-arismoko/launcher"
+            "ruster-fork-arismoko/launcher"
         };
         for unowned in [
             other,
             "launcher",
             "unrelated/launcher",
-            "not-horizon-fork-arismoko/launcher",
+            "not-ruster-fork-arismoko/launcher",
         ] {
             assert!(!owns_launcher_data_dir(&profile.join(unowned)), "{unowned}");
         }

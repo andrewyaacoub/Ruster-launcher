@@ -503,19 +503,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "cargo-horizon-mod"
+name = "cargo-ruster-mod"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "dunce",
- "horizon-addresses",
- "horizon-mod-package",
- "horizon-mod-point-emit",
- "horizon-mod-source",
- "horizon-mod-surface",
- "horizon-mod-wasm",
- "horizon-port-pack",
- "horizon-release-sign",
+ "ruster-addresses",
+ "ruster-mod-package",
+ "ruster-mod-point-emit",
+ "ruster-mod-source",
+ "ruster-mod-surface",
+ "ruster-mod-wasm",
+ "ruster-port-pack",
+ "ruster-release-sign",
  "libc",
  "ring",
  "rustc-demangle",
@@ -1770,26 +1770,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-addresses"
+name = "ruster-addresses"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-android"
+name = "ruster-android"
 version = "0.1.0"
 dependencies = [
- "horizon-client",
- "horizon-engine-slots",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-mod-points",
- "horizon-mod-render",
+ "ruster-client",
+ "ruster-engine-slots",
+ "ruster-mod-api",
+ "ruster-mod-host",
+ "ruster-mod-package",
+ "ruster-mod-points",
+ "ruster-mod-render",
  "jni 0.21.1",
  "winit",
 ]
 
 [[package]]
-name = "horizon-anticheat"
+name = "ruster-anticheat"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1797,11 +1797,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-assets"
+name = "ruster-assets"
 version = "0.1.0"
 dependencies = [
  "flate2",
- "horizon-core",
+ "ruster-core",
  "log",
  "miniz_oxide 0.8.9",
  "png",
@@ -1811,34 +1811,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-bench"
+name = "ruster-bench"
 version = "0.1.0"
 dependencies = [
- "horizon-system",
+ "ruster-system",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-bots"
+name = "ruster-bots"
 version = "0.1.0"
 dependencies = [
- "horizon-protocol",
+ "ruster-protocol",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-chat-filter"
+name = "ruster-chat-filter"
 version = "0.1.0"
 dependencies = [
- "horizon-server-files",
+ "ruster-server-files",
  "serde",
  "serde_json",
  "toml",
 ]
 
 [[package]]
-name = "horizon-client"
+name = "ruster-client"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
@@ -1851,47 +1851,47 @@ dependencies = [
  "fs4",
  "gilrs",
  "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-chat-filter",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-client-lib",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-cosmetics",
- "horizon-dualsense",
- "horizon-engine-slots",
- "horizon-friends",
- "horizon-game-discovery",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-port-pack",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-telemetry",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
+ "ruster-anticheat",
+ "ruster-assets",
+ "ruster-bench",
+ "ruster-chat-filter",
+ "ruster-client-core",
+ "ruster-client-input",
+ "ruster-client-lib",
+ "ruster-client-render",
+ "ruster-command",
+ "ruster-core",
+ "ruster-cosmetics",
+ "ruster-dualsense",
+ "ruster-engine-slots",
+ "ruster-friends",
+ "ruster-game-discovery",
+ "ruster-guest-stack",
+ "ruster-hdr",
+ "ruster-hooks",
+ "ruster-items",
+ "ruster-java-properties",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-package",
+ "ruster-mod-runtime",
+ "ruster-mod-vocab",
+ "ruster-mod-wasm",
+ "ruster-narrator",
+ "ruster-optifine",
+ "ruster-perf",
+ "ruster-perf-format",
+ "ruster-port-pack",
+ "ruster-protocol",
+ "ruster-server-files",
+ "ruster-shader-api",
+ "ruster-shaders",
+ "ruster-system",
+ "ruster-telemetry",
+ "ruster-theme",
+ "ruster-threads",
+ "ruster-world",
  "image",
  "jni 0.21.1",
  "log",
@@ -1908,8 +1908,8 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2",
- "starling-account",
- "starling-catalog",
+ "ruster-account",
+ "ruster-catalog",
  "tempfile",
  "toml",
  "unicode-bidi",
@@ -1923,32 +1923,32 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-client-core"
+name = "ruster-client-core"
 version = "0.1.0"
 dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-world",
+ "ruster-assets",
+ "ruster-core",
+ "ruster-world",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-client-input"
+name = "ruster-client-input"
 version = "0.1.0"
 dependencies = [
  "arboard",
- "horizon-client-core",
- "horizon-dualsense",
- "horizon-engine-slots",
- "horizon-mod-api-macros",
- "horizon-theme",
+ "ruster-client-core",
+ "ruster-dualsense",
+ "ruster-engine-slots",
+ "ruster-mod-api-macros",
+ "ruster-theme",
  "log",
  "png",
  "winit",
 ]
 
 [[package]]
-name = "horizon-client-lib"
+name = "ruster-client-lib"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
@@ -1961,42 +1961,42 @@ dependencies = [
  "getrandom 0.3.4",
  "gilrs",
  "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-dualsense",
- "horizon-engine-slots",
- "horizon-game-discovery",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mcp",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-prepare",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-telemetry",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
+ "ruster-anticheat",
+ "ruster-assets",
+ "ruster-bench",
+ "ruster-client-core",
+ "ruster-client-input",
+ "ruster-client-render",
+ "ruster-command",
+ "ruster-core",
+ "ruster-dualsense",
+ "ruster-engine-slots",
+ "ruster-game-discovery",
+ "ruster-guest-stack",
+ "ruster-hdr",
+ "ruster-hooks",
+ "ruster-items",
+ "ruster-java-properties",
+ "ruster-mcp",
+ "ruster-mod-api",
+ "ruster-mod-api-macros",
+ "ruster-mod-package",
+ "ruster-mod-runtime",
+ "ruster-mod-vocab",
+ "ruster-mod-wasm",
+ "ruster-narrator",
+ "ruster-optifine",
+ "ruster-perf",
+ "ruster-perf-format",
+ "ruster-prepare",
+ "ruster-protocol",
+ "ruster-server-files",
+ "ruster-shader-api",
+ "ruster-shaders",
+ "ruster-telemetry",
+ "ruster-theme",
+ "ruster-threads",
+ "ruster-world",
  "log",
  "miniz_oxide 0.8.9",
  "mio",
@@ -2013,7 +2013,7 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2",
- "starling-account",
+ "ruster-account",
  "tempfile",
  "unicode-bidi",
  "ureq",
@@ -2024,7 +2024,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-client-render"
+name = "ruster-client-render"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
@@ -2035,33 +2035,33 @@ dependencies = [
  "flate2",
  "glam",
  "half",
- "horizon-assets",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-polytone",
- "horizon-protocol",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
+ "ruster-assets",
+ "ruster-client-core",
+ "ruster-client-input",
+ "ruster-command",
+ "ruster-core",
+ "ruster-engine-slots",
+ "ruster-guest-stack",
+ "ruster-hdr",
+ "ruster-hooks",
+ "ruster-items",
+ "ruster-mod-api",
+ "ruster-mod-api-macros",
+ "ruster-mod-package",
+ "ruster-mod-runtime",
+ "ruster-mod-vocab",
+ "ruster-narrator",
+ "ruster-optifine",
+ "ruster-perf",
+ "ruster-perf-format",
+ "ruster-polytone",
+ "ruster-protocol",
+ "ruster-shader-api",
+ "ruster-shaders",
+ "ruster-system",
+ "ruster-theme",
+ "ruster-threads",
+ "ruster-world",
  "image-webp",
  "junction",
  "log",
@@ -2087,18 +2087,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-command"
+name = "ruster-command"
 version = "0.1.0"
 dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-items",
- "horizon-protocol",
- "horizon-world",
+ "ruster-client-core",
+ "ruster-core",
+ "ruster-items",
+ "ruster-protocol",
+ "ruster-world",
 ]
 
 [[package]]
-name = "horizon-core"
+name = "ruster-core"
 version = "0.1.0"
 dependencies = [
  "libm",
@@ -2107,12 +2107,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-cosmetics"
+name = "ruster-cosmetics"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "glam",
- "horizon-addresses",
+ "ruster-addresses",
  "png",
  "serde",
  "serde_json",
@@ -2120,16 +2120,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-discord"
+name = "ruster-discord"
 version = "0.1.0"
 dependencies = [
- "horizon-platform",
+ "ruster-platform",
  "log",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-dualsense"
+name = "ruster-dualsense"
 version = "0.1.0"
 dependencies = [
  "cpal",
@@ -2138,22 +2138,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-engine-slots"
+name = "ruster-engine-slots"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-api-gen",
- "horizon-mod-vocab",
+ "ruster-mod-api-gen",
+ "ruster-mod-vocab",
 ]
 
 [[package]]
-name = "horizon-friends"
+name = "ruster-friends"
 version = "0.1.0"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.3.4",
  "hkdf",
- "horizon-addresses",
- "horizon-platform",
+ "ruster-addresses",
+ "ruster-platform",
  "if-addrs",
  "serde",
  "serde_json",
@@ -2163,22 +2163,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-game"
+name = "ruster-game"
 version = "0.1.0"
 dependencies = [
- "horizon-client",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-protocol",
+ "ruster-client",
+ "ruster-core",
+ "ruster-guest-stack",
+ "ruster-mod-host",
+ "ruster-mod-package",
+ "ruster-protocol",
  "serde_json",
  "tempfile",
  "winresource",
 ]
 
 [[package]]
-name = "horizon-game-discovery"
+name = "ruster-game-discovery"
 version = "0.1.0"
 dependencies = [
  "proc-macro2",
@@ -2187,14 +2187,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-guest-stack"
+name = "ruster-guest-stack"
 version = "0.1.0"
 dependencies = [
  "libc",
 ]
 
 [[package]]
-name = "horizon-hdr"
+name = "ruster-hdr"
 version = "0.1.0"
 dependencies = [
  "ash",
@@ -2205,83 +2205,83 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-heartbeat"
+name = "ruster-heartbeat"
 version = "0.1.0"
 dependencies = [
- "horizon-platform",
- "horizon-telemetry",
+ "ruster-platform",
+ "ruster-telemetry",
  "log",
 ]
 
 [[package]]
-name = "horizon-hooks"
+name = "ruster-hooks"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-hot-paths-game"
+name = "ruster-hot-paths-game"
 version = "0.1.0"
 dependencies = [
- "horizon-client",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
+ "ruster-client",
+ "ruster-guest-stack",
+ "ruster-mod-api",
+ "ruster-mod-host",
+ "ruster-mod-package",
 ]
 
 [[package]]
-name = "horizon-internals"
+name = "ruster-internals"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-items"
+name = "ruster-items"
 version = "0.1.0"
 dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-package",
- "horizon-mod-vocab",
- "horizon-world",
+ "ruster-client-core",
+ "ruster-core",
+ "ruster-mod-package",
+ "ruster-mod-vocab",
+ "ruster-world",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-java-properties"
+name = "ruster-java-properties"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-mcp"
+name = "ruster-mcp"
 version = "0.1.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-mod-api"
+name = "ruster-mod-api"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
  "glam",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
+ "ruster-core",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-runtime",
+ "ruster-mod-vocab",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-mod-api-gen"
+name = "ruster-mod-api-gen"
 version = "0.1.0"
 dependencies = [
  "heck",
- "horizon-game-discovery",
- "horizon-mod-point-shape",
- "horizon-mod-source",
- "horizon-mod-surface",
+ "ruster-game-discovery",
+ "ruster-mod-point-shape",
+ "ruster-mod-source",
+ "ruster-mod-surface",
  "prettyplease",
  "proc-macro2",
  "quote",
@@ -2295,30 +2295,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-api-gen-tests"
+name = "ruster-mod-api-gen-tests"
 version = "0.1.0"
 dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
+ "ruster-client-core",
+ "ruster-core",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-runtime",
  "log",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-mod-api-macros"
+name = "ruster-mod-api-macros"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-point-shape",
+ "ruster-mod-point-shape",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
 ]
 
 [[package]]
-name = "horizon-mod-deps"
+name = "ruster-mod-deps"
 version = "0.1.0"
 dependencies = [
  "gif",
@@ -2333,30 +2333,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-dimension-game"
+name = "ruster-mod-dimension-game"
 version = "0.1.0"
 dependencies = [
- "horizon-client",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-mod-wasm",
+ "ruster-client",
+ "ruster-mod-api",
+ "ruster-mod-host",
+ "ruster-mod-package",
+ "ruster-mod-wasm",
  "log",
  "tempfile",
  "wat",
 ]
 
 [[package]]
-name = "horizon-mod-host"
+name = "ruster-mod-host"
 version = "0.1.0"
 dependencies = [
- "horizon-client",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-package",
- "horizon-mod-points",
- "horizon-mod-render",
+ "ruster-client",
+ "ruster-engine-slots",
+ "ruster-guest-stack",
+ "ruster-mod-api",
+ "ruster-mod-package",
+ "ruster-mod-points",
+ "ruster-mod-render",
  "libloading",
  "log",
  "serde",
@@ -2365,19 +2365,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-package"
+name = "ruster-mod-package"
 version = "0.1.0"
 dependencies = [
  "cap-fs-ext",
  "cap-std",
  "getrandom 0.4.3",
- "horizon-core",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-point-shape",
- "horizon-mod-surface",
- "horizon-mod-vocab",
- "horizon-shader-api",
+ "ruster-core",
+ "ruster-mod-api",
+ "ruster-mod-api-macros",
+ "ruster-mod-point-shape",
+ "ruster-mod-surface",
+ "ruster-mod-vocab",
+ "ruster-shader-api",
  "libc",
  "log",
  "minisign-verify",
@@ -2401,15 +2401,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-point-emit"
+name = "ruster-mod-point-emit"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-package",
+ "ruster-mod-package",
  "serde",
 ]
 
 [[package]]
-name = "horizon-mod-point-shape"
+name = "ruster-mod-point-shape"
 version = "0.1.0"
 dependencies = [
  "proc-macro2",
@@ -2420,45 +2420,45 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-points"
+name = "ruster-mod-points"
 version = "0.1.0"
 dependencies = [
- "horizon-engine-slots",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-point-shape",
+ "ruster-engine-slots",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-point-shape",
  "quote",
  "serde_json",
  "syn 2.0.119",
 ]
 
 [[package]]
-name = "horizon-mod-render"
+name = "ruster-mod-render"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
  "glam",
- "horizon-client-render",
- "horizon-engine-slots",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
+ "ruster-client-render",
+ "ruster-engine-slots",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
  "wgpu",
 ]
 
 [[package]]
-name = "horizon-mod-runtime"
+name = "ruster-mod-runtime"
 version = "0.1.0"
 dependencies = [
- "horizon-core",
+ "ruster-core",
 ]
 
 [[package]]
-name = "horizon-mod-source"
+name = "ruster-mod-source"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-surface",
+ "ruster-mod-surface",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -2467,7 +2467,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-surface"
+name = "ruster-mod-surface"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -2479,40 +2479,40 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-vocab"
+name = "ruster-mod-vocab"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
  "glam",
- "horizon-core",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
+ "ruster-core",
+ "ruster-items",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-runtime",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-mod-wasm"
+name = "ruster-mod-wasm"
 version = "0.1.0"
 dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-point-emit",
- "horizon-mod-points",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
+ "ruster-client-core",
+ "ruster-core",
+ "ruster-engine-slots",
+ "ruster-guest-stack",
+ "ruster-java-properties",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-api-macros",
+ "ruster-mod-package",
+ "ruster-mod-point-emit",
+ "ruster-mod-points",
+ "ruster-mod-runtime",
+ "ruster-threads",
+ "ruster-world",
  "libc",
  "log",
  "rustix 1.1.5",
@@ -2525,29 +2525,29 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-wasm-wire-loopback"
+name = "ruster-mod-wasm-wire-loopback"
 version = "0.1.0"
 dependencies = [
- "horizon-core",
- "horizon-game-discovery",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-runtime",
- "horizon-world",
+ "ruster-core",
+ "ruster-game-discovery",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-runtime",
+ "ruster-world",
  "log",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-modding-examples"
+name = "ruster-modding-examples"
 version = "0.0.0"
 dependencies = [
- "horizon-mod-api",
- "horizon-mod-points",
+ "ruster-mod-api",
+ "ruster-mod-points",
 ]
 
 [[package]]
-name = "horizon-narrator"
+name = "ruster-narrator"
 version = "0.1.0"
 dependencies = [
  "libloading",
@@ -2559,49 +2559,49 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-official"
+name = "ruster-official"
 version = "0.1.0"
 dependencies = [
- "horizon-discord",
- "horizon-friends",
- "horizon-game",
- "horizon-heartbeat",
- "horizon-official-servers",
- "horizon-perf-share",
- "horizon-platform",
+ "ruster-discord",
+ "ruster-friends",
+ "ruster-game",
+ "ruster-heartbeat",
+ "ruster-official-servers",
+ "ruster-perf-share",
+ "ruster-platform",
  "log",
  "winresource",
 ]
 
 [[package]]
-name = "horizon-official-servers"
+name = "ruster-official-servers"
 version = "0.1.0"
 dependencies = [
- "horizon-addresses",
- "horizon-platform",
+ "ruster-addresses",
+ "ruster-platform",
  "log",
 ]
 
 [[package]]
-name = "horizon-optifine"
+name = "ruster-optifine"
 version = "0.1.0"
 dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-system",
+ "ruster-assets",
+ "ruster-core",
+ "ruster-system",
  "log",
  "regex",
  "zip",
 ]
 
 [[package]]
-name = "horizon-perf"
+name = "ruster-perf"
 version = "0.1.0"
 dependencies = [
  "flate2",
- "horizon-bench",
- "horizon-perf-format",
- "horizon-perf-share",
+ "ruster-bench",
+ "ruster-perf-format",
+ "ruster-perf-share",
  "prost",
  "regex",
  "serde",
@@ -2609,7 +2609,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-perf-format"
+name = "ruster-perf-format"
 version = "0.1.0"
 dependencies = [
  "flate2",
@@ -2620,12 +2620,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-perf-share"
+name = "ruster-perf-share"
 version = "0.1.0"
 dependencies = [
  "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
+ "ruster-addresses",
+ "ruster-platform",
  "log",
  "open",
  "serde",
@@ -2635,26 +2635,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-platform"
+name = "ruster-platform"
 version = "0.1.0"
 dependencies = [
- "horizon-bench",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-hooks",
- "horizon-java-properties",
- "horizon-mod-api-gen",
- "horizon-mod-point-shape",
- "horizon-perf-format",
- "horizon-prepare",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-system",
- "horizon-world",
+ "ruster-bench",
+ "ruster-core",
+ "ruster-guest-stack",
+ "ruster-hooks",
+ "ruster-java-properties",
+ "ruster-mod-api-gen",
+ "ruster-mod-point-shape",
+ "ruster-perf-format",
+ "ruster-prepare",
+ "ruster-protocol",
+ "ruster-server-files",
+ "ruster-system",
+ "ruster-world",
 ]
 
 [[package]]
-name = "horizon-polytone"
+name = "ruster-polytone"
 version = "0.1.0"
 dependencies = [
  "log",
@@ -2663,12 +2663,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-port-pack"
+name = "ruster-port-pack"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-package",
+ "ruster-mod-api",
+ "ruster-mod-api-gen",
+ "ruster-mod-package",
  "serde",
  "serde_json",
  "sha1",
@@ -2680,7 +2680,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-prepare"
+name = "ruster-prepare"
 version = "0.1.0"
 dependencies = [
  "crc32fast",
@@ -2693,16 +2693,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-protocol"
+name = "ruster-protocol"
 version = "0.1.0"
 dependencies = [
  "aes",
  "flate2",
  "getrandom 0.3.4",
- "horizon-core",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
+ "ruster-core",
+ "ruster-mod-runtime",
+ "ruster-threads",
+ "ruster-world",
  "ipconfig",
  "log",
  "serde_json",
@@ -2712,16 +2712,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-relay"
+name = "ruster-relay"
 version = "0.1.0"
 dependencies = [
  "getrandom 0.3.4",
- "horizon-friends",
+ "ruster-friends",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-release-sign"
+name = "ruster-release-sign"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
@@ -2729,19 +2729,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-server"
+name = "ruster-server"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
  "base64 0.22.1",
  "chrono",
  "getrandom 0.3.4",
- "horizon-anticheat",
- "horizon-chat-filter",
- "horizon-mcp",
- "horizon-platform",
- "horizon-release-sign",
- "horizon-server-launch",
+ "ruster-anticheat",
+ "ruster-chat-filter",
+ "ruster-mcp",
+ "ruster-platform",
+ "ruster-release-sign",
+ "ruster-server-launch",
  "libc",
  "p12-keystore",
  "png",
@@ -2758,15 +2758,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-server-files"
+name = "ruster-server-files"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "getrandom 0.3.4",
- "horizon-core",
- "horizon-java-properties",
- "horizon-protocol",
- "horizon-world",
+ "ruster-core",
+ "ruster-java-properties",
+ "ruster-protocol",
+ "ruster-world",
  "log",
  "serde",
  "ureq",
@@ -2774,15 +2774,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-server-launch"
+name = "ruster-server-launch"
 version = "0.1.0"
 dependencies = [
  "dunce",
- "horizon-anticheat",
- "horizon-chat-filter",
- "horizon-core",
- "horizon-platform",
- "horizon-server-files",
+ "ruster-anticheat",
+ "ruster-chat-filter",
+ "ruster-core",
+ "ruster-platform",
+ "ruster-server-files",
  "serde",
  "toml",
  "toml_edit",
@@ -2790,7 +2790,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-shader-api"
+name = "ruster-shader-api"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
@@ -2804,27 +2804,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-shaders"
+name = "ruster-shaders"
 version = "0.1.0"
 dependencies = [
  "half",
- "horizon-core",
+ "ruster-core",
  "naga",
  "png",
  "zip",
 ]
 
 [[package]]
-name = "horizon-system"
+name = "ruster-system"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-telemetry"
+name = "ruster-telemetry"
 version = "0.1.0"
 dependencies = [
  "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
+ "ruster-addresses",
+ "ruster-platform",
  "ruzstd",
  "serde",
  "serde_json",
@@ -2832,16 +2832,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-theme"
+name = "ruster-theme"
 version = "0.1.0"
 
 [[package]]
-name = "horizon-threads"
+name = "ruster-threads"
 version = "0.1.0"
 dependencies = [
  "addr2line",
  "framehop",
- "horizon-guest-stack",
+ "ruster-guest-stack",
  "libc",
  "libmimalloc-sys",
  "memmap2",
@@ -2852,15 +2852,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-world"
+name = "ruster-world"
 version = "0.1.0"
 dependencies = [
  "cap-fs-ext",
  "cap-std",
  "flate2",
- "horizon-assets",
- "horizon-core",
- "horizon-threads",
+ "ruster-assets",
+ "ruster-core",
+ "ruster-threads",
  "libm",
  "log",
  "lz4_flex",
@@ -5478,7 +5478,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
-name = "starling-account"
+name = "ruster-account"
 version = "0.1.0"
 dependencies = [
  "getrandom 0.3.4",
@@ -5492,12 +5492,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "starling-catalog"
+name = "ruster-catalog"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-package",
- "horizon-platform",
- "horizon-port-pack",
+ "ruster-mod-package",
+ "ruster-platform",
+ "ruster-port-pack",
  "image",
  "serde",
  "serde_json",
@@ -7266,10 +7266,10 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 name = "xtask"
 version = "0.1.0"
 dependencies = [
- "horizon-addresses",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "horizon-theme",
+ "ruster-addresses",
+ "ruster-mod-api-gen",
+ "ruster-mod-package",
+ "ruster-theme",
 ]
 
 [[package]]

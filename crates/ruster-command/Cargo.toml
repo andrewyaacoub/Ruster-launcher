@@ -1,0 +1,17 @@
+[package]
+name = "ruster-command"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Commands (Brigadier): the vanilla command tree, argument types, selectors, parsing, suggestions and the network form of the tree"
+
+[dependencies]
+ruster-client-core = { path = "../ruster-client-core" }
+ruster-core = { path = "../ruster-core" }
+ruster-items = { path = "../ruster-items" }
+ruster-protocol = { path = "../ruster-protocol" }
+ruster-world = { path = "../ruster-world" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "ruster-server-launch"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version = "1.90"
+description = "Shared server configuration, installation layout and dedicated-engine commands"
+
+[dependencies]
+ruster-platform = { path = "../ruster-platform", features = ["server-files"] }
+ruster-server-files = { path = "../ruster-server-files" }
+ruster-anticheat = { path = "../ruster-anticheat" }
+ruster-chat-filter = { path = "../ruster-chat-filter" }
+ruster-core = { path = "../ruster-core" }
+dunce = "1.0.5"
+serde = { version = "1", features = ["derive"] }
+toml = "1.1"
+toml_edit = "0.25"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Threading"] }
+
+[lints]
+workspace = true

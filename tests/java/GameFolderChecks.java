@@ -1,4 +1,4 @@
-package io.github.juanluci.starling;
+package io.github.juanluci.ruster;
 
 import java.io.File;
 import java.io.IOException;
@@ -61,17 +61,17 @@ public final class GameFolderChecks {
         write(new File(root, "game-wardrobe/cloud/cached.png"), "cache");
         write(new File(root, "game-wardrobe/wardrobe.json"), "index");
         GameFolder folder = new GameFolder(root, true);
-        check("starling/game-wardrobe/images/local.png".equals(folder.idOf(image)),
+        check("ruster/game-wardrobe/images/local.png".equals(folder.idOf(image)),
                 "the wardrobe images have document IDs");
-        check(folder.children("starling/game-wardrobe").equals(
-                Arrays.asList("starling/game-wardrobe/images")), "only local images are exposed");
+        check(folder.children("ruster/game-wardrobe").equals(
+                Arrays.asList("ruster/game-wardrobe/images")), "only local images are exposed");
         check(folder.idOf(new File(root, "skins")) != null, "the separate skins folder can open");
     }
 
     /** Follows android.rs game_folder, and never makes the shared folder itself. */
     private static void choosing(File work) throws IOException {
         File own = new File(work, "files");
-        File shared = new File(work, "Starling");
+        File shared = new File(work, "Ruster");
         own.mkdirs();
         check(!GameFolder.choose(own, null).takesNew(GameFolder.ROOT), "not allowed: own files");
         check(!GameFolder.choose(own, shared.getPath()).takesNew(GameFolder.ROOT),
@@ -96,10 +96,10 @@ public final class GameFolderChecks {
         for (boolean ownFiles : new boolean[] {false, true}) {
             final GameFolder folder = new GameFolder(root, ownFiles);
             for (final String id : new String[] {
-                "", "/", "x", "..", "starlingx", "starling/", "starling//saves", "starling/.",
-                "starling/..", "starling/../secret", "starling/./saves", "starling/saves/",
-                "starling/saves/..", "starling/saves/../../secret", "starling/saves/World/../..",
-                "starling/saves\\..\\..\\secret", "starling/sa\0ves", "/starling/saves",
+                "", "/", "x", "..", "rusterx", "ruster/", "ruster//saves", "ruster/.",
+                "ruster/..", "ruster/../secret", "ruster/./saves", "ruster/saves/",
+                "ruster/saves/..", "ruster/saves/../../secret", "ruster/saves/World/../..",
+                "ruster/saves\\..\\..\\secret", "ruster/sa\0ves", "/ruster/saves",
             }) {
                 refused("the id \"" + id + "\" is out", new Action() {
                     @Override
@@ -108,28 +108,28 @@ public final class GameFolderChecks {
                     }
                 });
             }
-            check(folder.file("starling/saves/World/level.dat").isFile(), "a world's file is in");
-            check(folder.isChild("starling", "starling/saves/World"), "a child");
-            check(folder.isChild("starling/saves", "starling/saves/World"), "a child");
-            check(!folder.isChild("starling/saves", "starling/savesX/World"), "another folder");
-            check(!folder.isChild("starling/saves", "starling/saves"), "not its own child");
-            check(!folder.isChild("starling/saves", "starling/saves/../resourcepacks"), "out");
+            check(folder.file("ruster/saves/World/level.dat").isFile(), "a world's file is in");
+            check(folder.isChild("ruster", "ruster/saves/World"), "a child");
+            check(folder.isChild("ruster/saves", "ruster/saves/World"), "a child");
+            check(!folder.isChild("ruster/saves", "ruster/savesX/World"), "another folder");
+            check(!folder.isChild("ruster/saves", "ruster/saves"), "not its own child");
+            check(!folder.isChild("ruster/saves", "ruster/saves/../resourcepacks"), "out");
             check(!folder.isChild("../x", "../x/y"), "out");
-            check(folder.path(null, "starling/saves/World").equals(
-                    Arrays.asList("starling", "starling/saves", "starling/saves/World")), "the path");
-            check(folder.path("starling/saves", "starling/saves/World").equals(
-                    Arrays.asList("starling/saves", "starling/saves/World")), "a path from a tree");
-            check(folder.path(null, "starling").equals(Arrays.asList("starling")), "the root's");
+            check(folder.path(null, "ruster/saves/World").equals(
+                    Arrays.asList("ruster", "ruster/saves", "ruster/saves/World")), "the path");
+            check(folder.path("ruster/saves", "ruster/saves/World").equals(
+                    Arrays.asList("ruster/saves", "ruster/saves/World")), "a path from a tree");
+            check(folder.path(null, "ruster").equals(Arrays.asList("ruster")), "the root's");
             refused("no path from elsewhere", new Action() {
                 @Override
                 public void run() throws IOException {
-                    folder.path("starling/resourcepacks", "starling/saves/World");
+                    folder.path("ruster/resourcepacks", "ruster/saves/World");
                 }
             });
         }
     }
 
-    /** The game's own paths as the documents the Files app opens on (StarlingActivity.openFolder). */
+    /** The game's own paths as the documents the Files app opens on (RusterActivity.openFolder). */
     private static void opening(File work) throws IOException {
         File root = new File(work, "root");
         write(new File(root, "resourcepacks/pack.zip"), "pack");
@@ -138,11 +138,11 @@ public final class GameFolderChecks {
         for (boolean ownFiles : new boolean[] {false, true}) {
             GameFolder folder = new GameFolder(root, ownFiles);
             check(GameFolder.ROOT.equals(folder.idOf(root)), "the folder itself");
-            check("starling/resourcepacks".equals(folder.idOf(new File(root, "resourcepacks"))),
+            check("ruster/resourcepacks".equals(folder.idOf(new File(root, "resourcepacks"))),
                     "a folder in it");
-            check("starling/resourcepacks".equals(
+            check("ruster/resourcepacks".equals(
                     folder.idOf(new File(root, "saves/../resourcepacks"))), "a path with ..");
-            check("starling/shaderpacks".equals(folder.idOf(new File(root, "shaderpacks"))),
+            check("ruster/shaderpacks".equals(folder.idOf(new File(root, "shaderpacks"))),
                     "one not made yet");
             check(folder.idOf(work) == null, "the folder above");
             check(folder.idOf(new File(work, "rootx")) == null, "a name that starts the same");
@@ -152,8 +152,8 @@ public final class GameFolderChecks {
                 "shared storage is all the player's");
         check(new GameFolder(root, true).idOf(new File(root, "accounts")) == null,
                 "the app's own sign-ins are not shown");
-        check(new GameFolder(root, true).idOf(new File(root, "horizon-native-mods")) == null,
-                "nor its native mods' folder: the game offers the Starling folder for it");
+        check(new GameFolder(root, true).idOf(new File(root, "ruster-native-mods")) == null,
+                "nor its native mods' folder: the game offers the Ruster folder for it");
     }
 
     /** The app's own files: their sign-ins and builds out of reach, the top's names fixed. */
@@ -161,12 +161,12 @@ public final class GameFolderChecks {
         final GameFolder folder = new GameFolder(root, true);
         write(new File(root, "accounts/account.json"), "token");
         write(new File(root, "native/game.so"), "code");
-        write(new File(root, "horizon-control.json"), "secret");
+        write(new File(root, "ruster-control.json"), "secret");
         write(new File(root, "options.txt"), "options");
         write(new File(root, "saves/World/level.dat"), "world");
         for (final String id : new String[] {
-            "starling/accounts", "starling/accounts/account.json", "starling/native/game.so",
-            "starling/horizon-control.json", "starling/moved-to-shared", "starling/.horizon-cache",
+            "ruster/accounts", "ruster/accounts/account.json", "ruster/native/game.so",
+            "ruster/ruster-control.json", "ruster/moved-to-shared", "ruster/.ruster-cache",
         }) {
             refused(id + " is private", new Action() {
                 @Override
@@ -175,25 +175,25 @@ public final class GameFolderChecks {
                 }
             });
         }
-        List<String> top = folder.children("starling");
-        check(top.contains("starling/options.txt") && top.contains("starling/saves"), "listed");
-        for (String made : new String[] {"resourcepacks", "shaderpacks", "horizon-mods"}) {
-            check(top.contains("starling/" + made), made + " is made to copy into");
+        List<String> top = folder.children("ruster");
+        check(top.contains("ruster/options.txt") && top.contains("ruster/saves"), "listed");
+        for (String made : new String[] {"resourcepacks", "shaderpacks", "ruster-mods"}) {
+            check(top.contains("ruster/" + made), made + " is made to copy into");
         }
-        check(!top.contains("starling/accounts") && !top.contains("starling/native")
-                && !top.contains("starling/horizon-control.json"), "the private ones are not listed");
+        check(!top.contains("ruster/accounts") && !top.contains("ruster/native")
+                && !top.contains("ruster/ruster-control.json"), "the private ones are not listed");
         check(!new File(root, "logs").exists() && !new File(root, "crash-reports").exists(),
                 "the game makes its own logs folders");
         write(new File(root, "logs/latest.log"), "log");
         write(new File(root, "crash-reports/crash-1.txt"), "crash");
-        top = folder.children("starling");
-        check(top.contains("starling/logs") && top.contains("starling/crash-reports"), "logs listed");
-        check(!top.contains("starling/accounts") && !top.contains("starling/native"),
+        top = folder.children("ruster");
+        check(top.contains("ruster/logs") && top.contains("ruster/crash-reports"), "logs listed");
+        check(!top.contains("ruster/accounts") && !top.contains("ruster/native"),
                 "still no accounts or native builds");
-        check(folder.children("starling/logs").contains("starling/logs/latest.log"), "a log listed");
-        check(read(folder.file("starling/logs/latest.log")).equals("log"), "a log read");
-        check(read(folder.file("starling/crash-reports/crash-1.txt")).equals("crash"), "a crash read");
-        for (final String id : new String[] {"starling/logs", "starling/crash-reports"}) {
+        check(folder.children("ruster/logs").contains("ruster/logs/latest.log"), "a log listed");
+        check(read(folder.file("ruster/logs/latest.log")).equals("log"), "a log read");
+        check(read(folder.file("ruster/crash-reports/crash-1.txt")).equals("crash"), "a crash read");
+        for (final String id : new String[] {"ruster/logs", "ruster/crash-reports"}) {
             check(folder.fixed(id), id + " is fixed");
             refused(id + " keeps its name", new Action() {
                 @Override
@@ -213,44 +213,44 @@ public final class GameFolderChecks {
         refused("no way from the logs to the accounts", new Action() {
             @Override
             public void run() throws IOException {
-                folder.file("starling/logs/../accounts/account.json");
+                folder.file("ruster/logs/../accounts/account.json");
             }
         });
-        check(!folder.takesNew("starling") && folder.takesNew("starling/saves"), "the top is closed");
+        check(!folder.takesNew("ruster") && folder.takesNew("ruster/saves"), "the top is closed");
         refused("nothing new at the top", new Action() {
             @Override
             public void run() throws IOException {
-                folder.create("starling", "accounts", true);
+                folder.create("ruster", "accounts", true);
             }
         });
-        check(folder.fixed("starling/saves") && folder.fixed("starling/options.txt"), "fixed");
-        check(!folder.fixed("starling/saves/World"), "a world is the player's");
+        check(folder.fixed("ruster/saves") && folder.fixed("ruster/options.txt"), "fixed");
+        check(!folder.fixed("ruster/saves/World"), "a world is the player's");
         refused("the top keeps its names", new Action() {
             @Override
             public void run() throws IOException {
-                folder.rename("starling/saves", "accounts");
+                folder.rename("ruster/saves", "accounts");
             }
         });
         refused("the top stays", new Action() {
             @Override
             public void run() throws IOException {
-                folder.delete("starling/saves");
+                folder.delete("ruster/saves");
             }
         });
         refused("no way out by a new name", new Action() {
             @Override
             public void run() throws IOException {
-                folder.rename("starling/saves/World", "../../accounts");
+                folder.rename("ruster/saves/World", "../../accounts");
             }
         });
         refused("no way out by a new document", new Action() {
             @Override
             public void run() throws IOException {
-                folder.create("starling/saves", "../../accounts/new", false);
+                folder.create("ruster/saves", "../../accounts/new", false);
             }
         });
-        String copy = folder.create("starling/saves", "Copied", true);
-        check(new File(root, "saves/Copied").isDirectory() && copy.equals("starling/saves/Copied"),
+        String copy = folder.create("ruster/saves", "Copied", true);
+        check(new File(root, "saves/Copied").isDirectory() && copy.equals("ruster/saves/Copied"),
                 "a world copied in");
         check(read(new File(root, "accounts/account.json")).equals("token"), "accounts untouched");
     }
@@ -259,76 +259,76 @@ public final class GameFolderChecks {
     private static void sharedFolder(File root) throws IOException {
         final GameFolder folder = new GameFolder(root, false);
         root.mkdirs();
-        check(folder.takesNew("starling") && folder.fixed("starling"), "the root stays, takes new");
-        check(!folder.fixed("starling/saves"), "the rest is the player's");
-        check(folder.create("starling", "pack.zip", false).equals("starling/pack.zip"), "new file");
+        check(folder.takesNew("ruster") && folder.fixed("ruster"), "the root stays, takes new");
+        check(!folder.fixed("ruster/saves"), "the rest is the player's");
+        check(folder.create("ruster", "pack.zip", false).equals("ruster/pack.zip"), "new file");
         write(new File(root, "pack.zip"), "first");
-        check(folder.create("starling", "pack.zip", false).equals("starling/pack (1).zip"),
+        check(folder.create("ruster", "pack.zip", false).equals("ruster/pack (1).zip"),
                 "a taken name gets another");
-        check(folder.create("starling", "pack.zip", false).equals("starling/pack (2).zip"),
+        check(folder.create("ruster", "pack.zip", false).equals("ruster/pack (2).zip"),
                 "and another");
         check(read(new File(root, "pack.zip")).equals("first"), "not written over");
-        check(folder.create("starling", "saves", true).equals("starling/saves"), "new folder");
-        check(folder.create("starling", "saves", true).equals("starling/saves (1)"), "taken too");
-        check(folder.create("starling", ".nomedia", false).equals("starling/.nomedia"), "a dot file");
-        check(folder.create("starling", ".nomedia", false).equals("starling/.nomedia (1)"),
+        check(folder.create("ruster", "saves", true).equals("ruster/saves"), "new folder");
+        check(folder.create("ruster", "saves", true).equals("ruster/saves (1)"), "taken too");
+        check(folder.create("ruster", ".nomedia", false).equals("ruster/.nomedia"), "a dot file");
+        check(folder.create("ruster", ".nomedia", false).equals("ruster/.nomedia (1)"),
                 "a dot is no extension");
         for (final String name : new String[] {"", ".", "..", "a/b", "../x", "a\\b", "a\0b"}) {
             refused("the name \"" + name + "\" is out", new Action() {
                 @Override
                 public void run() throws IOException {
-                    folder.create("starling", name, false);
+                    folder.create("ruster", name, false);
                 }
             });
             refused("the name \"" + name + "\" is out", new Action() {
                 @Override
                 public void run() throws IOException {
-                    folder.rename("starling/pack.zip", name);
+                    folder.rename("ruster/pack.zip", name);
                 }
             });
         }
         refused("not into a file", new Action() {
             @Override
             public void run() throws IOException {
-                folder.create("starling/pack.zip", "x", false);
+                folder.create("ruster/pack.zip", "x", false);
             }
         });
         refused("a rename does not write over", new Action() {
             @Override
             public void run() throws IOException {
-                folder.rename("starling/pack (1).zip", "pack.zip");
+                folder.rename("ruster/pack (1).zip", "pack.zip");
             }
         });
         check(read(new File(root, "pack.zip")).equals("first"), "still the first");
-        check(folder.rename("starling/pack (1).zip", "other.zip").equals("starling/other.zip"),
+        check(folder.rename("ruster/pack (1).zip", "other.zip").equals("ruster/other.zip"),
                 "renamed");
         check(new File(root, "other.zip").isFile() && !new File(root, "pack (1).zip").exists(),
                 "renamed on disk");
         write(new File(root, "saves/World/region/r.0.0.mca"), "chunks");
-        check(folder.rename("starling/saves/World", "Renamed").equals("starling/saves/Renamed"),
+        check(folder.rename("ruster/saves/World", "Renamed").equals("ruster/saves/Renamed"),
                 "a folder renamed");
         check(new File(root, "saves/Renamed/region/r.0.0.mca").isFile(), "with what it holds");
-        folder.delete("starling/other.zip");
+        folder.delete("ruster/other.zip");
         check(!new File(root, "other.zip").exists(), "a file deleted");
-        folder.delete("starling/saves/Renamed");
+        folder.delete("ruster/saves/Renamed");
         check(!new File(root, "saves/Renamed").exists(), "a full folder deleted");
         check(new File(root, "saves").isDirectory(), "not its parent");
         refused("the root stays", new Action() {
             @Override
             public void run() throws IOException {
-                folder.delete("starling");
+                folder.delete("ruster");
             }
         });
         refused("the root keeps its name", new Action() {
             @Override
             public void run() throws IOException {
-                folder.rename("starling", "other");
+                folder.rename("ruster", "other");
             }
         });
         refused("nothing to delete", new Action() {
             @Override
             public void run() throws IOException {
-                folder.delete("starling/none");
+                folder.delete("ruster/none");
             }
         });
     }
@@ -352,7 +352,7 @@ public final class GameFolderChecks {
                 outside.toPath().toAbsolutePath());
         final GameFolder folder = new GameFolder(root, false);
         for (final String id : new String[] {
-            "starling/saves/link", "starling/saves/link/secret", "starling/saves/World/file-link",
+            "ruster/saves/link", "ruster/saves/link/secret", "ruster/saves/World/file-link",
         }) {
             refused(id + " is a link", new Action() {
                 @Override
@@ -361,30 +361,30 @@ public final class GameFolderChecks {
                 }
             });
         }
-        check(!folder.children("starling/saves").contains("starling/saves/link"), "not listed");
-        List<String> world = folder.children("starling/saves/World");
-        check(world.size() == 1 && world.contains("starling/saves/World/level.dat"), "not listed");
-        check(!folder.isChild("starling", "starling/saves/link/secret"), "not a child");
+        check(!folder.children("ruster/saves").contains("ruster/saves/link"), "not listed");
+        List<String> world = folder.children("ruster/saves/World");
+        check(world.size() == 1 && world.contains("ruster/saves/World/level.dat"), "not listed");
+        check(!folder.isChild("ruster", "ruster/saves/link/secret"), "not a child");
         refused("no new document through a link", new Action() {
             @Override
             public void run() throws IOException {
-                folder.create("starling/saves/link", "new", false);
+                folder.create("ruster/saves/link", "new", false);
             }
         });
         check(!new File(outside, "new").exists(), "nothing made outside");
         refused("no rename onto a link", new Action() {
             @Override
             public void run() throws IOException {
-                folder.rename("starling/saves/World", "link");
+                folder.rename("ruster/saves/World", "link");
             }
         });
         refused("a link is no document to delete", new Action() {
             @Override
             public void run() throws IOException {
-                folder.delete("starling/saves/link");
+                folder.delete("ruster/saves/link");
             }
         });
-        folder.delete("starling/saves/World");
+        folder.delete("ruster/saves/World");
         check(!new File(root, "saves/World").exists(), "the folder with links deleted");
         check(read(new File(outside, "secret")).equals("secret"), "what they point to stays");
         // A folder swapped for a link: its top too.
@@ -394,7 +394,7 @@ public final class GameFolderChecks {
         refused("a game folder that is a link", new Action() {
             @Override
             public void run() throws IOException {
-                linked.file("starling");
+                linked.file("ruster");
             }
         });
     }

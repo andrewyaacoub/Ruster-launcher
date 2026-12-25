@@ -1,0 +1,11 @@
+[package]
+name = "wasm-fixture"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ruster-mod-api = { path = "../../../ruster-mod-api" }
+ruster-mod-points = { path = "../../../ruster-mod-points", features = ["wasm-guest", "listener-fixture"] }
+
+[workspace]

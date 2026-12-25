@@ -18,33 +18,33 @@ def stage(source: Path, destination: Path, repository: str):
     if repository == UPSTREAM:
         return
     replacements = {
-        'horizon-launcher': 'horizon-fork-launcher',
-        'horizon-fork-launcher.desktop': 'io.github.arismoko.horizonfork.launcher.desktop',
-        'dev.horizon.launcher': 'io.github.arismoko.horizonfork.launcher',
-        'Horizon.app': 'Horizon Fork Launcher (arismoko).app',
-        '<string>Horizon</string>': '<string>Horizon Fork Launcher (arismoko)</string>',
-        'Name=Horizon\n': 'Name=Horizon Fork Launcher (arismoko)\n',
-        'StartupWMClass=horizon-fork-launcher': 'StartupWMClass=io.github.arismoko.horizonfork.launcher',
+        'ruster-launcher': 'ruster-fork-launcher',
+        'ruster-fork-launcher.desktop': 'io.github.arismoko.rusterfork.launcher.desktop',
+        'dev.ruster.launcher': 'io.github.arismoko.rusterfork.launcher',
+        'Ruster.app': 'Ruster Fork Launcher (arismoko).app',
+        '<string>Ruster</string>': '<string>Ruster Fork Launcher (arismoko)</string>',
+        'Name=Ruster\n': 'Name=Ruster Fork Launcher (arismoko)\n',
+        'StartupWMClass=ruster-fork-launcher': 'StartupWMClass=io.github.arismoko.rusterfork.launcher',
     }
-    for name in ('linux/appimage.sh', 'linux/horizon-launcher.desktop', 'macos/package.sh', 'macos/Info.plist'):
+    for name in ('linux/appimage.sh', 'linux/ruster-launcher.desktop', 'macos/package.sh', 'macos/Info.plist'):
         path = destination / name
         text = path.read_text()
         for old, new in replacements.items():
             text = text.replace(old, new)
         if name == 'macos/package.sh':
             # Spaces in the fork's bundle name must remain one shell argument.
-            text = text.replace('app=$out/Horizon Fork Launcher (arismoko).app', 'app="$out/Horizon Fork Launcher (arismoko).app"')
-            text = text.replace('--keepParent Horizon Fork Launcher (arismoko).app', '--keepParent "Horizon Fork Launcher (arismoko).app"')
+            text = text.replace('app=$out/Ruster Fork Launcher (arismoko).app', 'app="$out/Ruster Fork Launcher (arismoko).app"')
+            text = text.replace('--keepParent Ruster Fork Launcher (arismoko).app', '--keepParent "Ruster Fork Launcher (arismoko).app"')
             text = text.replace('identity=${MACOS_SIGN_IDENTITY:--}', 'identity=-')
-            text = text.replace('"title": "Horizon"', '"title": "Horizon Fork Launcher (arismoko)"')
-            text = text.replace('"$out/dmg.json" Horizon "$dmg"', '"$out/dmg.json" "Horizon Fork Launcher (arismoko)" "$dmg"')
+            text = text.replace('"title": "Ruster"', '"title": "Ruster Fork Launcher (arismoko)"')
+            text = text.replace('"$out/dmg.json" Ruster "$dmg"', '"$out/dmg.json" "Ruster Fork Launcher (arismoko)" "$dmg"')
         path.write_text(text)
-    (destination / 'linux/horizon-launcher.desktop').rename(destination / 'linux/io.github.arismoko.horizonfork.launcher.desktop')
-    shutil.copyfile(source / 'icons/fork/launcher.ico', destination / 'icons/horizon.ico')
-    shutil.copyfile(source / 'icons/fork/launcher.icns', destination / 'icons/horizon.icns')
+    (destination / 'linux/ruster-launcher.desktop').rename(destination / 'linux/io.github.arismoko.rusterfork.launcher.desktop')
+    shutil.copyfile(source / 'icons/fork/launcher.ico', destination / 'icons/ruster.ico')
+    shutil.copyfile(source / 'icons/fork/launcher.icns', destination / 'icons/ruster.icns')
     for size in (16, 24, 32, 48, 64, 128, 256, 512):
-        shutil.copyfile(source / f'icons/fork/{size}.png', destination / f'icons/hicolor/{size}x{size}/apps/horizon.png')
-    shutil.copyfile(source / 'icons/fork/launcher.svg', destination / 'icons/hicolor/scalable/apps/horizon.svg')
+        shutil.copyfile(source / f'icons/fork/{size}.png', destination / f'icons/hicolor/{size}x{size}/apps/ruster.png')
+    shutil.copyfile(source / 'icons/fork/launcher.svg', destination / 'icons/hicolor/scalable/apps/ruster.svg')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

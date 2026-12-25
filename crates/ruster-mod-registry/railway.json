@@ -1,0 +1,33 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "crates/ruster-mod-registry/Dockerfile",
+    "watchPatterns": [
+      "/crates/ruster-mod-package/**",
+      "/crates/ruster-core/**",
+      "/crates/ruster-mod-api-gen/**",
+      "/crates/ruster-game-discovery/**",
+      "/crates/ruster-mod-vocab/**",
+      "/crates/ruster-client/src/game/native_hooks/**",
+      "/crates/ruster-mod-runtime/**",
+      "/crates/ruster-mod-api-macros/**",
+      "/crates/ruster-mod-point-shape/**",
+      "/crates/ruster-mod-source/**",
+      "/crates/ruster-mod-surface/**",
+      "/crates/ruster-release-sign/**",
+      "/crates/ruster-shader-api/**",
+      "/crates/ruster-mod-registry/**",
+      "/Cargo.toml"
+    ]
+  },
+  "deploy": {
+    "healthcheckPath": "/healthz",
+    "healthcheckTimeout": 60,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5,
+    "multiRegionConfig": {
+      "europe-west4-drams3a": { "numReplicas": 1 }
+    }
+  }
+}

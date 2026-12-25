@@ -7,7 +7,7 @@ publish = false
 [workspace]
 
 [dependencies]
-horizon-mod-runtime = { path = "../../crates/horizon-mod-runtime" }
+ruster-mod-runtime = { path = "../../crates/ruster-mod-runtime" }
 
 [profile.fast]
 inherits = "release"

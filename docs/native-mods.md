@@ -28,13 +28,13 @@ The cancelled continuation belongs to the living body: full-body teleports prese
 its original removal deadline, rather than restarting it or retrying death.
 A later positive `set_health` revives a cancelled dying body, clears that deadline
 and permits a subsequent genuine death; transaction abort restores the prior
-health and continuation together. Saved mobs retain the optional Horizon-owned
-`horizon:death_canceled` bit alongside their real `DeathTime`; ordinary loading
+health and continuation together. Saved mobs retain the optional Ruster-owned
+`ruster:death_canceled` bit alongside their real `DeathTime`; ordinary loading
 resumes a saved dying body without running its death callback or loot again.
 
 ### Portable contract regression
 
-`crates/horizon-mod-wasm/tests/fixture/src/lending.rs` supplies the same
+`crates/ruster-mod-wasm/tests/fixture/src/lending.rs` supplies the same
 `Lender::living_death` listener and `check_death` assertions to the native
 `collect_positions_copy_in_and_out_natively_as_in_the_real_guest` test and
 the compiled-guest `real_member` test. They dispatch a player/arrow source
@@ -46,13 +46,13 @@ the portable record boundary, not Game death timing or loot behavior.
 Build the matching real guest and standard module, then run both selectors:
 
 ```sh
-cargo build -p cargo-horizon-mod
-# From crates/horizon-mod-wasm/tests/fixture, with ROOT set to the repository:
-"$ROOT/target/debug/cargo-horizon-mod" horizon-mod build --wasm --catalog points.json
-"$ROOT/target/debug/cargo-horizon-mod" horizon-mod wasm-std "$ROOT/target/horizon-wasm-std.wasm" --catalog points.json
+cargo build -p cargo-ruster-mod
+# From crates/ruster-mod-wasm/tests/fixture, with ROOT set to the repository:
+"$ROOT/target/debug/cargo-ruster-mod" ruster-mod build --wasm --catalog points.json
+"$ROOT/target/debug/cargo-ruster-mod" ruster-mod wasm-std "$ROOT/target/ruster-wasm-std.wasm" --catalog points.json
 # From the repository root:
-cargo test -p horizon-mod-wasm --features listener-fixture --test native_listener collect_positions_copy_in_and_out_natively_as_in_the_real_guest -- --exact
-HORIZON_WASM_FIXTURE="$PWD/crates/horizon-mod-wasm/tests/fixture/target/horizon-mod/wasm_fixture.hmod" HORIZON_WASM_STD="$PWD/target/horizon-wasm-std.wasm" cargo test -p horizon-mod-wasm --features listener-fixture --test real_member real_member -- --ignored --exact
+cargo test -p ruster-mod-wasm --features listener-fixture --test native_listener collect_positions_copy_in_and_out_natively_as_in_the_real_guest -- --exact
+RUSTER_WASM_FIXTURE="$PWD/crates/ruster-mod-wasm/tests/fixture/target/ruster-mod/wasm_fixture.hmod" RUSTER_WASM_STD="$PWD/target/ruster-wasm-std.wasm" cargo test -p ruster-mod-wasm --features listener-fixture --test real_member real_member -- --ignored --exact
 ```
 
 ### Victim ownership and hot path
