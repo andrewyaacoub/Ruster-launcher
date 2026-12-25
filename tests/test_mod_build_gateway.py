@@ -230,7 +230,7 @@ def result_zip(status, library=None):
     with zipfile.ZipFile(buffer, "w") as z:
         z.writestr("status.json", json.dumps(status))
         if library is not None:
-            z.writestr("libhorizon_android.so", library)
+            z.writestr("libruster_android.so", library)
     return buffer.getvalue()
 
 
@@ -586,7 +586,7 @@ class OnGitHub(unittest.TestCase):
         self.start_gateway()
         status, data = self.call("POST", "/v1/build?version=0.2.3", b"mods")
         self.assertEqual(status, 429)
-        self.assertIn("update Starling", json.loads(data)["error"])
+        self.assertIn("update Ruster", json.loads(data)["error"])
         self.assertEqual(self.fake.asked, 0)
         self.gateway.power.assert_not_called()
         # The version GitHub builds still compiles.

@@ -1,0 +1,22 @@
+[package]
+name = "ruster-mod-api-gen-tests"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Generated mod API dispatch contract tests"
+
+[dependencies]
+ruster-core = { path = "../../ruster-core" }
+ruster-mod-api-macros = { path = "../../ruster-mod-api-macros" }
+ruster-client-core = { path = "../../ruster-client-core" }
+ruster-mod-runtime = { path = "../../ruster-mod-runtime" }
+log = "0.4"
+serde_json = "1"
+
+[build-dependencies]
+ruster-mod-api-gen = { path = ".." }
+
+[lints]
+workspace = true

@@ -14,31 +14,31 @@ export RUSTFLAGS='-C target-feature=-crt-static'
 target=x86_64-unknown-linux-musl
 bin="target/$target/release"
 cargo build --release --locked --target "$target" \
-  -p horizon-official --bin horizon-official -p horizon-client-lib --bin horizon-ctl \
-  -p horizon-prepare --bin horizon-prepare -p horizon-server --bin horizon-server
-# The official game (horizon-client's with Horizon's own parts, docs/layers.md) is what players
+  -p ruster-official --bin ruster-official -p ruster-client-lib --bin ruster-ctl \
+  -p ruster-prepare --bin ruster-prepare -p ruster-server --bin ruster-server
+# The official game (ruster-client's with Ruster's own parts, docs/layers.md) is what players
 # get, under the game's name.
-cp -f "$bin/horizon-official" "$bin/horizon-client"
+cp -f "$bin/ruster-official" "$bin/ruster-client"
 
-set -- "$bin/horizon-client" "$bin/horizon-ctl" "$bin/horizon-prepare" "$bin/horizon-server"
+set -- "$bin/ruster-client" "$bin/ruster-ctl" "$bin/ruster-prepare" "$bin/ruster-server"
 python3 tools/check_imports.py --musl "$@"
 python3 tools/check_cpu_baseline.py "$@"
 
 # Even --help must never touch real player data.
-export HORIZON_HOME="$(mktemp -d)"
-export HORIZON_LAUNCHER_HOME="$(mktemp -d)"
+export RUSTER_HOME="$(mktemp -d)"
+export RUSTER_LAUNCHER_HOME="$(mktemp -d)"
 export XDG_DATA_HOME="$(mktemp -d)"
 export XDG_CONFIG_HOME="$(mktemp -d)"
-export HORIZON_LAUNCHER_NO_SELF_UPDATE=1 HORIZON_NO_AUDIO=1
-"$bin/horizon-client" --help > "$HORIZON_HOME/client-help"
-grep -q -- '--resources' "$HORIZON_HOME/client-help"
-"$bin/horizon-ctl" --help > /dev/null
-"$bin/horizon-prepare" --help > "$HORIZON_HOME/prepare-help"
-grep -q -- '--minecraft-dir' "$HORIZON_HOME/prepare-help"
-for binary in horizon-prepare horizon-server; do
-  test "$("$bin/$binary" --version)" = "$binary $HORIZON_VERSION"
+export RUSTER_LAUNCHER_NO_SELF_UPDATE=1 RUSTER_NO_AUDIO=1
+"$bin/ruster-client" --help > "$RUSTER_HOME/client-help"
+grep -q -- '--resources' "$RUSTER_HOME/client-help"
+"$bin/ruster-ctl" --help > /dev/null
+"$bin/ruster-prepare" --help > "$RUSTER_HOME/prepare-help"
+grep -q -- '--minecraft-dir' "$RUSTER_HOME/prepare-help"
+for binary in ruster-prepare ruster-server; do
+  test "$("$bin/$binary" --version)" = "$binary $RUSTER_VERSION"
 done
 
 cargo run --locked --target "$target" -p xtask -- package \
-  "$bin/horizon-client" dist/horizon-linux-musl-x86_64
-tar -C dist -czf dist/horizon-linux-musl-x86_64.tar.gz horizon-linux-musl-x86_64
+  "$bin/ruster-client" dist/ruster-linux-musl-x86_64
+tar -C dist -czf dist/ruster-linux-musl-x86_64.tar.gz ruster-linux-musl-x86_64

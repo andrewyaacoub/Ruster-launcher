@@ -1,0 +1,39 @@
+[package]
+name = "ruster-platform"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The platform's public API: what the Ruster layer and mods may use of the engine (docs/layers.md#platform)"
+
+[features]
+# Each part of the engine a Ruster crate may reach, so a crate builds only the engine it uses.
+# level.dat, servers.dat and region files: NBT, compression, region read and write.
+world = ["dep:ruster-world"]
+# A server's address after its SRV record, the offline-mode UUID of a name, and servers.dat.
+protocol = ["world", "dep:ruster-protocol"]
+# Preparing the game's files from the player's own Minecraft install.
+prepare = ["dep:ruster-prepare"]
+# A server's own files: server.properties, the op, white and ban lists, the user cache.
+server-files = ["dep:ruster-server-files", "dep:ruster-java-properties"]
+
+mod-build = ["dep:ruster-mod-api-gen", "dep:ruster-mod-point-shape"]
+
+[dependencies]
+ruster-guest-stack = { path = "../ruster-guest-stack" }
+ruster-mod-api-gen = { path = "../ruster-mod-api-gen", optional = true }
+ruster-mod-point-shape = { path = "../ruster-mod-point-shape", optional = true }
+ruster-core = { path = "../ruster-core" }
+ruster-system = { path = "../ruster-system" }
+ruster-bench = { path = "../ruster-bench" }
+ruster-perf-format = { path = "../ruster-perf-format" }
+ruster-world = { path = "../ruster-world", optional = true }
+ruster-protocol = { path = "../ruster-protocol", optional = true }
+ruster-prepare = { path = "../ruster-prepare", optional = true }
+ruster-server-files = { path = "../ruster-server-files", optional = true }
+ruster-java-properties = { path = "../ruster-java-properties", optional = true }
+# The game's extension points, re-exported as `hooks`.
+ruster-hooks = { path = "../ruster-hooks" }
+
+[lints]
+workspace = true

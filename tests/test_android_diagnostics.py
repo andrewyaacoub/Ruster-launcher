@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "packaging/android/java/io/github/juanluci/starling/DiagnosticsActivity.java"
+JAVA = ROOT / "packaging/android/java/io/github/juanluci/ruster/DiagnosticsActivity.java"
 
 
 class NativeThread(unittest.TestCase):

@@ -1,0 +1,67 @@
+{
+  "routes": {
+    "package": {
+      "program": [
+        "ruster-ctl",
+        "ruster-prepare",
+        "ruster-server",
+        "ruster-wasm-std.wasm"
+      ],
+      "checkout": [
+        "exporters/manifest.json"
+      ]
+    },
+    "package-server": {
+      "program": [
+        "ruster-prepare",
+        "ruster-server",
+        "ruster-wasm-std.wasm"
+      ],
+      "checkout": [
+        "exporters/manifest.json"
+      ]
+    },
+    "api": {
+      "sdk": [
+        "runtime",
+        "api"
+      ]
+    },
+    "engine": {
+      "sdk": [
+        "runtime",
+        "api",
+        "engine"
+      ]
+    }
+  },
+  "how": {
+    "ruster-ctl": "cargo build PROFILE -p ruster-client-lib --bin ruster-ctl",
+    "ruster-prepare": "cargo build PROFILE -p ruster-prepare",
+    "ruster-server": "cargo build PROFILE -p ruster-server",
+    "ruster-wasm-std.wasm": "cargo run --locked -p cargo-ruster-mod -- wasm-std PROGRAM_FOLDER/ruster-wasm-std.wasm",
+    "exporters/manifest.json": "ruster-prepare compile-exporters --root CHECKOUT, then copy its server, client and manifest.json into CHECKOUT/exporters/",
+    "runtime": "the SDK release of the game's exact commit",
+    "api": "the SDK release of the game's exact commit",
+    "engine": "the SDK release of the game's exact commit"
+  },
+  "members": {
+    "runtime": [
+      "ruster-prebuilt.json",
+      "bin/@program:ruster-client",
+      "deps/@dylib:ruster_mod_host",
+      "deps/@dylib:ruster_mod_wasm",
+      "deps/@dylib:mod_api",
+      "deps/@dylib:mod_vocab",
+      "deps/@dylib:mod_points"
+    ],
+    "api": [
+      "native_mod_entry.rs.template",
+      "points.json",
+      "internals.json",
+      "loops.json",
+      "deps/@rmeta:mod_api",
+      "deps/@rmeta:mod_points"
+    ]
+  }
+}

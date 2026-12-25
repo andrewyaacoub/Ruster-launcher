@@ -18,10 +18,10 @@ def strings(source):
 
 
 CONFIG = {
-    "homes": ["crates/horizon-addresses/src/lib.rs"],
+    "homes": ["crates/ruster-addresses/src/lib.rs"],
     "vanilla": {"textures.minecraft.net": "skins"},
     "not_addresses": {"ddns.net": "a suffix"},
-    "allowed": ["crates/horizon-telemetry/src/lib.rs telemetry.playhorizon.dev"],
+    "allowed": ["crates/ruster-telemetry/src/lib.rs telemetry.playhorizon.dev"],
 }
 
 
@@ -72,14 +72,14 @@ class CheckTests(unittest.TestCase):
         return check_addresses.check(CONFIG, set(found), base)
 
     def test_home_vanilla_not_addresses_and_allowed_pass(self):
-        found = [("crates/horizon-addresses/src/lib.rs", "cosmetics.playhorizon.dev"),
-                 ("crates/horizon-client-render/src/skins.rs", "textures.minecraft.net"),
-                 ("crates/horizon-client-render/src/bluemap_detect.rs", "ddns.net"),
-                 ("crates/horizon-telemetry/src/lib.rs", "telemetry.playhorizon.dev")]
+        found = [("crates/ruster-addresses/src/lib.rs", "cosmetics.playhorizon.dev"),
+                 ("crates/ruster-client-render/src/skins.rs", "textures.minecraft.net"),
+                 ("crates/ruster-client-render/src/bluemap_detect.rs", "ddns.net"),
+                 ("crates/ruster-telemetry/src/lib.rs", "telemetry.playhorizon.dev")]
         self.assertEqual(self.run_check(found), ([], []))
 
     def test_a_new_address_outside_the_home_fails_and_names_the_doc(self):
-        problems, _ = self.run_check([("crates/horizon-client/src/net.rs", "relay.playhorizon.dev")])
+        problems, _ = self.run_check([("crates/ruster-client/src/net.rs", "relay.playhorizon.dev")])
         self.assertIn("relay.playhorizon.dev", problems[0])
         self.assertIn("docs/layers.md#built-in-addresses", problems[0])
 
@@ -95,9 +95,9 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any("grew from 1 to 2" in p for p in problems))
 
     def test_an_entry_may_move_with_its_code(self):
-        moved = {"allowed": ["crates/horizon-telemetry/src/upload.rs telemetry.playhorizon.dev"]}
+        moved = {"allowed": ["crates/ruster-telemetry/src/upload.rs telemetry.playhorizon.dev"]}
         config = dict(CONFIG, allowed=moved["allowed"])
-        found = {("crates/horizon-telemetry/src/upload.rs", "telemetry.playhorizon.dev")}
+        found = {("crates/ruster-telemetry/src/upload.rs", "telemetry.playhorizon.dev")}
         self.assertEqual(check_addresses.check(config, found, {"allowed": CONFIG["allowed"]}), ([], []))
 
 
@@ -131,7 +131,7 @@ class UpstreamRestorationTests(unittest.TestCase):
         (self.root / "tools/file_size_baseline.txt").write_text(f"# sync-baseline: {upstream}\n")
         for patch in (mock.patch.object(check_addresses, "ROOT", self.root),
                       mock.patch.object(check_file_size, "ROOT", self.root),
-                      mock.patch.dict(os.environ, {"HORIZON_UPSTREAM_URL": str(remote)})):
+                      mock.patch.dict(os.environ, {"RUSTER_UPSTREAM_URL": str(remote)})):
             patch.start()
             self.addCleanup(patch.stop)
 
@@ -226,7 +226,7 @@ class BaseConfigTests(unittest.TestCase):
                 (root / "tools" / "addresses.json").write_text(json.dumps({"allowed": list(entries)}))
 
             run("init", "-q", "-b", "main")
-            allow("crates/horizon-telemetry/src/lib.rs telemetry.playhorizon.dev")
+            allow("crates/ruster-telemetry/src/lib.rs telemetry.playhorizon.dev")
             run("add", ".")
             run("commit", "-q", "-m", "base")
             run("checkout", "-q", "-b", "work")
@@ -236,7 +236,7 @@ class BaseConfigTests(unittest.TestCase):
             run("commit", "-q", "-am", "main drops the entry")
             run("checkout", "-q", "work")
             with mock.patch.object(check_addresses, "ROOT", root):
-                self.assertEqual(check_addresses.base_config("main"), {"allowed": ["crates/horizon-telemetry/src/lib.rs telemetry.playhorizon.dev"]})
+                self.assertEqual(check_addresses.base_config("main"), {"allowed": ["crates/ruster-telemetry/src/lib.rs telemetry.playhorizon.dev"]})
 
 
 if __name__ == "__main__":

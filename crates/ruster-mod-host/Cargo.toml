@@ -1,0 +1,43 @@
+[package]
+name = "ruster-mod-host"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "The mod host above the engine: loading, Host implementations, registries and hook dispatch (#2534)"
+
+[dependencies]
+mod-render = { package = "ruster-mod-render", path = "../ruster-mod-render" }
+ruster-engine-slots = { path = "../ruster-engine-slots" }
+mod-points = { package = "ruster-mod-points", path = "../ruster-mod-points" }
+ruster-guest-stack = { path = "../ruster-guest-stack" }
+ruster-client = { path = "../ruster-client", default-features = false }
+
+ruster-mod-package = { path = "../ruster-mod-package", default-features = false, features = ["index"] }
+mod-api = { package = "ruster-mod-api", path = "../ruster-mod-api" }
+
+log = "0.4"
+libloading = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[lints]
+workspace = true
+
+[features]
+default = ["audio", "controllers", "ruster-extras"]
+audio = ["ruster-client/audio"]
+controllers = ["ruster-client/controllers"]
+ruster-extras = ["ruster-client/ruster-extras"]
+testing = ["ruster-client/testing"]
+friends = ["ruster-client/friends"]
+rng-trace = ["ruster-client/rng-trace"]
+system-allocator = ["ruster-client/system-allocator"]
+alloc-census = ["ruster-client/alloc-census"]
+windows-mimalloc = ["ruster-client/windows-mimalloc"]
+windows-segment-heap = ["ruster-client/windows-segment-heap"]
+
+[dev-dependencies]
+serde_json = "1"

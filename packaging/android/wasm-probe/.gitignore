@@ -1,5 +1,5 @@
 target/
-.horizon/
+.ruster/
 mod.wasm
-# Built by `cargo horizon-mod build --wasm`, which also writes [wasm] into horizon-mod.toml.
+# Built by `cargo ruster-mod build --wasm`, which also writes [wasm] into ruster-mod.toml.
 Cargo.lock

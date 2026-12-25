@@ -4,10 +4,10 @@ from pathlib import Path
 import re
 
 paths = [
-    "crates/horizon-mod-package/src/dependencies.rs",
-    "crates/horizon-mod-wasm/src/lib.rs",
-    "crates/horizon-mod-host/src/loading.rs",
-    "crates/horizon-client/src/game/modding/mods/mod.rs",
+    "crates/ruster-mod-package/src/dependencies.rs",
+    "crates/ruster-mod-wasm/src/lib.rs",
+    "crates/ruster-mod-host/src/loading.rs",
+    "crates/ruster-client/src/game/modding/mods/mod.rs",
     "launcher/src/native_mods.rs",
     "launcher/src/native_mods/internals_sync.rs",
     "launcher/src/native_mods/registry_compile.rs",

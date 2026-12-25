@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Starling's low-budget skin, made here: what the menus are drawn with while the game files are
+"""Ruster's low-budget skin, made here: what the menus are drawn with while the game files are
 being set up on a phone (the game's own are what is missing). Chalk on graphite paper; buttons
 drawn without a ruler and scribbled in with a rough pencil that goes over the edges; our own
 handwriting (hand.py), each letter written several times; our own words for the labels
@@ -195,7 +195,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     (OUT / "pack.mcmeta").write_text(json.dumps({"pack": {
-        "pack_format": 97, "description": "Starling's low-budget skin"}}, indent=2) + "\n", encoding="utf-8")
+        "pack_format": 97, "description": "Ruster's low-budget skin"}}, indent=2) + "\n", encoding="utf-8")
     sprites = "minecraft/textures/gui/sprites/widget/"
     # Buttons: a take of each state per take number; the plain names are take 0.
     for take in range(BUTTON_TAKES):
@@ -231,14 +231,14 @@ def main():
             font = {"providers": [{"type": "space", "advances": {" ": 4}}, provider]}
         else:
             font = {"providers": [{"type": "space", "advances": {" ": 4}}, provider]}
-            path = OUT / "assets" / "starling" / "font" / f"hand_{take}.json"
+            path = OUT / "assets" / "ruster" / "font" / f"hand_{take}.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(font, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            takes.append(f"starling:hand_{take}")
+            takes.append(f"ruster:hand_{take}")
     default = {"providers": [{"type": "space", "advances": {" ": 4}},
                              {"type": "bitmap", "file": "minecraft:font/hand_0.png", "height": 10, "ascent": 8,
                               "chars": letters(0)[1]}],
-               "starling:variants": takes}
+               "ruster:variants": takes}
     path = OUT / "assets" / "minecraft" / "font" / "default.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(default, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -246,7 +246,7 @@ def main():
     path = OUT / "assets" / "minecraft" / "lang" / "en_us.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(strings, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    path = OUT / "assets" / "starling" / "skin.json"
+    path = OUT / "assets" / "ruster" / "skin.json"
     path.write_text(json.dumps({"button_takes": BUTTON_TAKES, "pressed_label": PRESSED_LABEL}, indent=1) + "\n",
                     encoding="utf-8")
     print(OUT)

@@ -1,0 +1,28 @@
+[package]
+name = "ruster-official"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The official game executable: the platform's game with Ruster's own in-game parts plugged in (docs/layers.md)"
+
+[[bin]]
+name = "ruster-official"
+path = "src/main.rs"
+
+[dependencies]
+ruster-game = { path = "../ruster-game" }
+ruster-platform = { path = "../ruster-platform" }
+ruster-heartbeat = { path = "../ruster-heartbeat" }
+ruster-friends = { path = "../ruster-friends", features = ["game"] }
+ruster-official-servers = { path = "../ruster-official-servers" }
+ruster-discord = { path = "../ruster-discord" }
+ruster-perf-share = { path = "../ruster-perf-share" }
+log = "0.4"
+
+[build-dependencies]
+# The build script runs on the host, but embeds resources based on the target OS.
+winresource = "0.1"
+
+[lints]
+workspace = true

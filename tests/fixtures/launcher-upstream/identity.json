@@ -1,14 +1,14 @@
 {
-  "DISPLAY_NAME": "Horizon Launcher",
-  "WINDOW_TITLE": "Horizon",
-  "DESKTOP_ENTRY": "horizon-launcher.desktop",
-  "EXECUTABLE": "horizon-launcher",
-  "WINDOWS_EXECUTABLE": "horizon-launcher.exe",
-  "APP_ID": "horizon-launcher",
+  "DISPLAY_NAME": "Ruster Launcher",
+  "WINDOW_TITLE": "Ruster",
+  "DESKTOP_ENTRY": "ruster-launcher.desktop",
+  "EXECUTABLE": "ruster-launcher",
+  "WINDOWS_EXECUTABLE": "ruster-launcher.exe",
+  "APP_ID": "ruster-launcher",
   "KEYCHAIN_SERVICE": "dev.playhorizon.launcher",
-  "LOCATION_FOLDER": "horizon-launcher-location",
-  "LAUNCHER_FOLDER": "horizon-launcher",
-  "GAME_FOLDER": "horizon",
-  "UNINSTALL_KEY": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HorizonLauncher",
-  "INSTALL_KEY": "Software\\Horizon\\Launcher"
+  "LOCATION_FOLDER": "ruster-launcher-location",
+  "LAUNCHER_FOLDER": "ruster-launcher",
+  "GAME_FOLDER": "ruster",
+  "UNINSTALL_KEY": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\RusterLauncher",
+  "INSTALL_KEY": "Software\\Ruster\\Launcher"
 }

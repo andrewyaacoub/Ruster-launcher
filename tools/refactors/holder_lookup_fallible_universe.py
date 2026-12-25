@@ -4,13 +4,13 @@ from pathlib import Path
 import re
 
 paths = [
-    "crates/horizon-world/src/holder_set.rs",
-    "crates/horizon-world/src/worldgen/block_feature.rs",
-    "crates/horizon-world/src/worldgen/biome_predicate.rs",
-    "crates/horizon-world/src/worldgen/generator_structures.rs",
-    "crates/horizon-world/src/worldgen/biome_source/codec.rs",
-    "crates/horizon-world/src/worldgen/fluid_predicate.rs",
-    "crates/horizon-client/src/mod_content_biomes.rs",
+    "crates/ruster-world/src/holder_set.rs",
+    "crates/ruster-world/src/worldgen/block_feature.rs",
+    "crates/ruster-world/src/worldgen/biome_predicate.rs",
+    "crates/ruster-world/src/worldgen/generator_structures.rs",
+    "crates/ruster-world/src/worldgen/biome_source/codec.rs",
+    "crates/ruster-world/src/worldgen/fluid_predicate.rs",
+    "crates/ruster-client/src/mod_content_biomes.rs",
 ]
 for name in paths:
     path = Path(name)

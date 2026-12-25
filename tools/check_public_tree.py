@@ -18,30 +18,30 @@ ORIGINAL_JDK_TOOLS = {
     # Our own comparison driver; it calls the player's pinned vanilla jars at run time and carries none of their code.
     "tools/refactors/api-pr3/JsonNbtOracle.java",
 }
-# The Android app's own classes (packaging/android/build_apk.py), Horizon's code like the above.
+# The Android app's own classes (packaging/android/build_apk.py), Ruster's code like the above.
 ORIGINAL_ANDROID = {
-    "packaging/android/java/io/github/juanluci/starling/StarlingActivity.java",
-    "packaging/android/java/io/github/juanluci/starling/DisplayPreferences.java",
-    "packaging/android/java/io/github/juanluci/starling/GameActivity.java",
-    "packaging/android/java/io/github/juanluci/starling/LauncherActivity.java",
-    "packaging/android/java/io/github/juanluci/starling/DiagnosticsActivity.java",
-    "packaging/android/java/io/github/juanluci/starling/StartupRecovery.java",
-    "packaging/android/java/io/github/juanluci/starling/TextMirror.java",
-    "packaging/android/java/io/github/juanluci/starling/UpdateProvider.java",
-    "packaging/android/java/io/github/juanluci/starling/NativeMods.java",
-    "packaging/android/java/io/github/juanluci/starling/WorkService.java",
-    "packaging/android/java/io/github/juanluci/starling/HorizonImport.java",
-    "packaging/android/java/io/github/juanluci/starling/GameFolder.java",
-    "packaging/android/java/io/github/juanluci/starling/GameFolderProvider.java",
-    # The same activity before the app was named Starling, in the history.
-    "packaging/android/java/dev/horizon/android/HorizonActivity.java",
+    "packaging/android/java/io/github/juanluci/ruster/RusterActivity.java",
+    "packaging/android/java/io/github/juanluci/ruster/DisplayPreferences.java",
+    "packaging/android/java/io/github/juanluci/ruster/GameActivity.java",
+    "packaging/android/java/io/github/juanluci/ruster/LauncherActivity.java",
+    "packaging/android/java/io/github/juanluci/ruster/DiagnosticsActivity.java",
+    "packaging/android/java/io/github/juanluci/ruster/StartupRecovery.java",
+    "packaging/android/java/io/github/juanluci/ruster/TextMirror.java",
+    "packaging/android/java/io/github/juanluci/ruster/UpdateProvider.java",
+    "packaging/android/java/io/github/juanluci/ruster/NativeMods.java",
+    "packaging/android/java/io/github/juanluci/ruster/WorkService.java",
+    "packaging/android/java/io/github/juanluci/ruster/RusterImport.java",
+    "packaging/android/java/io/github/juanluci/ruster/GameFolder.java",
+    "packaging/android/java/io/github/juanluci/ruster/GameFolderProvider.java",
+    # The same activity before the app was named Ruster, in the history.
+    "packaging/android/java/dev/ruster/android/RusterActivity.java",
 }
-# The prepared folder's files in one file (crates/horizon-core/src/prepared_files.rs): Mojang's data.
-PRIVATE_NAMES = {"horizon-data.bin"}
-# Vanilla's 1.13 data fixer tables, copied from its code until 2026-11; horizon-prepare now exports them from the
+# The prepared folder's files in one file (crates/ruster-core/src/prepared_files.rs): Mojang's data.
+PRIVATE_NAMES = {"ruster-data.bin"}
+# Vanilla's 1.13 data fixer tables, copied from its code until 2026-11; ruster-prepare now exports them from the
 # player's jar (datafix-tables.json). Their old paths stay in history, so only the current tree is checked.
-RETIRED_TABLES = {"crates/horizon-world/src/datafix/flat_tables.rs",
-                  "crates/horizon-world/src/datafix/block_state_data.txt"}
+RETIRED_TABLES = {"crates/ruster-world/src/datafix/flat_tables.rs",
+                  "crates/ruster-world/src/datafix/block_state_data.txt"}
 # A file with this many entries like those tables' holds a copy of them, whatever its name or format:
 # ItemStackTheFlatteningFix's `id.damage` keys, and BlockStateData's `id<TAB>name<TAB>` rows (raw or JSON-escaped).
 TABLE_FINGERPRINTS = [r"minecraft:[a-z_]+\.[0-9]+", "[0-9]+(\t|\\\\t)minecraft:[a-z_]+(\t|\\\\t)"]
@@ -53,9 +53,9 @@ def prohibited(path):
     # Original JDK-only tools are an exact allowlist; recovered game Java stays private.
     if path in ORIGINAL_JDK_TOOLS or path in ORIGINAL_ANDROID:
         return False
-    # Original Horizon mod sources may also be tracked.
-    if parsed.suffix == ".java" and path.startswith(("mods/horizon/src/", "mods/horizon-lab/src/")):
-        return not ("/dev/horizonlab/" in path)
+    # Original Ruster mod sources may also be tracked.
+    if parsed.suffix == ".java" and path.startswith(("mods/ruster/src/", "mods/ruster-lab/src/")):
+        return not ("/dev/rusterlab/" in path)
     return (
         bool(parsed.parts and parsed.parts[0] in PRIVATE_ROOTS)
         or parsed.suffix.lower() in PRIVATE_EXTENSIONS
@@ -120,7 +120,7 @@ def main():
     rejected = sorted(path for path in set(paths_in_repository(history, revisions)) if path and prohibited(path))
     tables = [] if history else sorted(copied_tables())
     if tables:
-        print("Vanilla's data fixer tables come from the player's jar (horizon-prepare), not from Git:",
+        print("Vanilla's data fixer tables come from the player's jar (ruster-prepare), not from Git:",
               file=sys.stderr)
         for path in tables:
             print(f"  {path}", file=sys.stderr)

@@ -21,10 +21,10 @@
    ]
   }
  ],
- "starling:variants": [
-  "starling:hand_1",
-  "starling:hand_2",
-  "starling:hand_3",
-  "starling:hand_4"
+ "ruster:variants": [
+  "ruster:hand_1",
+  "ruster:hand_2",
+  "ruster:hand_3",
+  "ruster:hand_4"
  ]
 }

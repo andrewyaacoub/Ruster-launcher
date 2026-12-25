@@ -1,0 +1,8 @@
+[package]
+name = "wasm-test-observer"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+ruster-mod-api = { path = "../../../../ruster-mod-api" }
+wasm-test-library = { path = "../library" }
+[workspace]

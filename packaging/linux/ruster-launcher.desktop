@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ruster
+GenericName=Game launcher
+Comment=Install, prepare and play Ruster, Minecraft: Java Edition 26.3 rewritten in Rust
+Exec=ruster-launcher
+Icon=ruster
+Terminal=false
+Categories=Game;
+StartupWMClass=ruster-launcher

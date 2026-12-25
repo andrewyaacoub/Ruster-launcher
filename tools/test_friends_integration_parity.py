@@ -15,16 +15,16 @@ from integration_env import suite_lock
 
 
 if __name__ == '__main__':
-    # The official executable: joining a friend is Play with Friends' hook, which horizon-client's
-    # own executable doesn't register (docs/layers.md, "How a Horizon crate plugs in").
-    subprocess.run(['cargo', 'build', '--locked', '--profile', 'fast', '-p', 'horizon-official', '-p', 'horizon-client-lib',
-                    '-p', 'horizon-relay', '--bin', 'horizon-official', '--bin', 'horizon-ctl',
-                    '--bin', 'horizon-relay'], cwd=lab.ROOT, check=True)
+    # The official executable: joining a friend is Play with Friends' hook, which ruster-client's
+    # own executable doesn't register (docs/layers.md, "How a Ruster crate plugs in").
+    subprocess.run(['cargo', 'build', '--locked', '--profile', 'fast', '-p', 'ruster-official', '-p', 'ruster-client-lib',
+                    '-p', 'ruster-relay', '--bin', 'ruster-official', '--bin', 'ruster-ctl',
+                    '--bin', 'ruster-relay'], cwd=lab.ROOT, check=True)
     metadata = json.loads(subprocess.check_output(
         ['cargo', 'metadata', '--format-version', '1', '--no-deps'], cwd=lab.ROOT, text=True))
     bins = Path(metadata['target_directory']) / 'fast'
-    sys.argv = [sys.argv[0], '--client', str(bins / 'horizon-official'),
-                '--relay', str(bins / 'horizon-relay'), '--baseline',
+    sys.argv = [sys.argv[0], '--client', str(bins / 'ruster-official'),
+                '--relay', str(bins / 'ruster-relay'), '--baseline',
                 *(['--offscreen'] if sys.platform == 'darwin' else [])]
     with suite_lock():
         # The wrapper only selects binaries; test_friends isolates each game
