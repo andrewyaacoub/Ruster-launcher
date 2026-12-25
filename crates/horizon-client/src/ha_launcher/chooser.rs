@@ -15,6 +15,7 @@ pub(super) enum Kind {
     Renderer,
     RenderScale,
     Profile,
+    StoragePaths,
     InputHost,
     UiScale,
     ControlProfile,
@@ -238,6 +239,32 @@ impl Launcher {
                 (
                     "Choose profile",
                     "Each profile keeps its own game settings and saves.",
+                    choices,
+                )
+            }
+            Kind::StoragePaths => {
+                let active = crate::ha_launcher::storage::active();
+                let choices = crate::ha_launcher::storage::saved()
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, path)| {
+                        let (title, detail) = if path.is_empty() {
+                            (
+                                "Automatic (Starling folder)".to_string(),
+                                "Default shared storage folder".to_string(),
+                            )
+                        } else {
+                            (
+                                path.clone(),
+                                "Separate worlds, mods, packs and settings".to_string(),
+                            )
+                        };
+                        (title, detail, Action::ChooseStoragePath(i), path == active)
+                    })
+                    .collect();
+                (
+                    "Game storage location",
+                    "Pick a saved folder, or type a new path in Launcher Settings. Restart the app after switching.",
                     choices,
                 )
             }

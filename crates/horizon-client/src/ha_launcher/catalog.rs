@@ -722,6 +722,8 @@ pub struct Catalog {
     pub config: Config,
     pub editing: Option<&'static str>,
     pub render_scale_text: String,
+    pub storage_input: String,
+    pub storage_active: String,
     worker: Option<mpsc::Receiver<Result<Reply, String>>>,
     search_worker: Option<mpsc::Receiver<Result<Vec<Project>, String>>>,
     icon_worker: Option<mpsc::Receiver<IconData>>,
@@ -815,6 +817,8 @@ impl Catalog {
             config,
             editing: None,
             render_scale_text: String::new(),
+            storage_input: crate::ha_launcher::storage::active(),
+            storage_active: crate::ha_launcher::storage::active_label(),
             worker: None,
             search_worker: None,
             icon_worker: None,
@@ -2148,6 +2152,7 @@ impl Catalog {
             Some("profile_desc") => &mut self.config.custom_profile_desc,
             Some("server") => &mut self.config.server,
             Some("render_scale") => &mut self.render_scale_text,
+            Some("storage_path") => &mut self.storage_input,
             Some("client_id") => &mut self.config.microsoft_client_id,
             Some("theme_bg") => &mut self.config.theme.custom_bg_hex,
             Some("theme_surface") => &mut self.config.theme.custom_surface_hex,
@@ -2203,6 +2208,23 @@ impl Catalog {
                         Err(error) => {
                             self.status = error.into();
                             return;
+                        }
+                    }
+                } else if self.editing == Some("storage_path") {
+                    if matches!(out, Output::Enter) {
+                        let target = self.storage_input.trim().to_owned();
+                        let game_home = self.config.game_home(home);
+                        match crate::ha_launcher::storage::apply(&game_home, &target) {
+                            Ok(message) => {
+                                self.storage_input = target;
+                                self.storage_active =
+                                    crate::ha_launcher::storage::active_label();
+                                self.status = message;
+                            }
+                            Err(error) => {
+                                self.status = error;
+                                return;
+                            }
                         }
                     }
                 } else if is_name {

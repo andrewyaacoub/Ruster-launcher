@@ -26,6 +26,7 @@ pub(crate) mod launcher;
 pub(crate) mod native_ime;
 pub(crate) mod platform;
 pub(crate) mod search_queue;
+pub(crate) mod storage;
 pub(crate) mod shader_catalog;
 // Horizon's desktop launcher's catalog search, downloads and skins, as Horizon Android shared them
 // (launcher/src at v0.7.8).
@@ -317,13 +318,13 @@ pub fn play(installed: bool) -> Result<(), String> {
     std::fs::write(&marker, b"")
         .map_err(|error| format!("Could not save the launch request. {error}"))?;
     let message = if installed {
-        horizon_client::lang::get_or("starling.restart.play", "Starting Starling…")
+        horizon_client::lang::get_or("starling.restart.play", "Starting Ruster…")
     } else {
         horizon_client::lang::get_or("starling.restart.setup", "Opening setup…")
     };
     if !crate::android::call_restart(&message) {
         let _ = std::fs::remove_file(marker);
-        return Err("Android could not start Starling. Try again.".into());
+        return Err("Android could not start Ruster. Try again.".into());
     }
     Ok(())
 }
