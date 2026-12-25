@@ -262,6 +262,8 @@ pub(super) enum Action {
     Next,
     Previous,
     Profile,
+    StoragePaths,
+    ChooseStoragePath(usize),
     Logs,
     RecordPerformance,
     ExportPerformance,
@@ -1187,7 +1189,7 @@ impl Launcher {
         self.targets.push((eq_btn_rect, Action::OpenControlEditor));
 
         let brand_w = (eq_btn_rect[0] - 66.0).max(70.0);
-        ui.text(Face::SemiBold, 16.0, 54.0, 10.0, my3_text(), "Starling");
+        ui.text(Face::SemiBold, 16.0, 54.0, 10.0, my3_text(), "Ruster");
         let fitted_version = ui.fit_text(Face::Regular, 11.0, &self.app_version, brand_w);
         ui.text(
             Face::Regular,
@@ -1485,7 +1487,7 @@ impl Launcher {
                         [content_x + 12.0, btn_y + 4.0, play_w - 24.0, 26.0],
                         my3_text(),
                         if installed {
-                            "Starting Starling…"
+                            "Starting Ruster…"
                         } else {
                             "Opening setup…"
                         },
@@ -1500,7 +1502,7 @@ impl Launcher {
                         } else if installed {
                             "Play Minecraft 26.3"
                         } else {
-                            "Set up Starling"
+                            "Set up Ruster"
                         },
                         Action::Play,
                         true,
@@ -2039,7 +2041,7 @@ impl Launcher {
                 x + 22.0,
                 y + 21.0,
                 my3_text(),
-                "Set up Starling",
+                "Set up Ruster",
             );
             ui.text(
                 Face::Regular,
@@ -2109,7 +2111,7 @@ impl Launcher {
                 x + 22.0,
                 y + 24.0,
                 my3_text(),
-                "Exit Starling?",
+                "Exit Ruster?",
             );
             let bw = (width - 52.0) * 0.5;
             button(
@@ -4122,16 +4124,21 @@ impl Launcher {
             }
             SettingsCategory::Launcher => {
                 let c = &self.catalog.config;
-                let count = 13;
+                let count = 15;
                 let extra_ime = if ime_top_dp.is_some() { 180.0 } else { 0.0 };
                 let max_scroll =
                     (count as f32 * step_y + extra_ime - (list_bottom - list_top)).max(0.0);
-                if self.catalog.editing == Some("server")
+                if matches!(self.catalog.editing, Some("server" | "storage_path"))
                     && let Some(ime_y) = ime_top_dp
                 {
-                    let server_y = list_top + 11.0 * step_y - self.catalog.scroll;
+                    let row = if self.catalog.editing == Some("server") {
+                        11.0
+                    } else {
+                        12.0
+                    };
+                    let server_y = list_top + row * step_y - self.catalog.scroll;
                     if server_y + card_h > ime_y - 12.0 {
-                        self.catalog.scroll = (list_top + 11.0 * step_y + card_h - (ime_y - 16.0))
+                        self.catalog.scroll = (list_top + row * step_y + card_h - (ime_y - 16.0))
                             .clamp(0.0, max_scroll);
                     }
                 }
@@ -4158,8 +4165,14 @@ impl Launcher {
                     c.server.clone()
                 };
                 let game_anim_off = c.disable_game_animations || touch_cfg.disable_game_animations;
+                let storage_str = format!("{} v", self.catalog.storage_active);
+                let storage_hint = if self.catalog.storage_input.trim().is_empty() {
+                    "Auto: Starling folder".to_owned()
+                } else {
+                    "Absolute path, Enter to apply".to_owned()
+                };
 
-                let rows: [(&str, &str, SettingControl<'_>); 13] = [
+                let rows: [(&str, &str, SettingControl<'_>); 15] = [
                     (
                         "APPEARANCE, DPI SCALING & MOTION",
                         "Material 3 Expressive theme studio, adaptive phone DPI scaling & animation toggles",
@@ -4234,6 +4247,22 @@ impl Launcher {
                         },
                     ),
                     (
+                        "Game storage location",
+                        "Folder for worlds, packs, mods and options. Files are imported and repaired on change; restart to apply",
+                        SettingControl::TextField {
+                            label: "FOLDER PATH",
+                            value: &self.catalog.storage_input,
+                            hint: &storage_hint,
+                            active: self.catalog.editing == Some("storage_path"),
+                            action: Action::Field("storage_path"),
+                        },
+                    ),
+                    (
+                        "Storage locations",
+                        "Saved folders to switch between. Each folder keeps its own files",
+                        SettingControl::Button(&storage_str, Action::StoragePaths, false),
+                    ),
+                    (
                         "Open game & world folders",
                         "Manage saves, resource packs and mods in Android Files",
                         SettingControl::Button("Open Files", Action::GameFiles, false),
@@ -4275,9 +4304,9 @@ impl Launcher {
                 let theme_cfg = self.catalog.config.theme.clone();
                 let resolved = theme_cfg.resolve();
                 let total_h = if theme_cfg.background_mode == BackgroundMode::Gradient {
-                    690.0
+                    750.0
                 } else {
-                    580.0
+                    650.0
                 };
                 let extra_ime = if ime_top_dp.is_some() { 200.0 } else { 0.0 };
                 let max_scroll = (total_h + extra_ime - (list_bottom - list_top)).max(0.0);
@@ -6042,7 +6071,7 @@ impl Launcher {
                 self.catalog.status = if crate::ha_launcher::platform::open_documents(&id) {
                     "Opened in Files. Return here after copying files.".into()
                 } else {
-                    "Open the system Files app and choose Starling.".into()
+                    "Open the system Files app and choose Ruster.".into()
                 };
             }
             Some(Action::Import(kind)) => {
@@ -6280,6 +6309,7 @@ impl Launcher {
                     "profile_name" => &self.catalog.config.custom_profile_name,
                     "profile_desc" => &self.catalog.config.custom_profile_desc,
                     "server" => &self.catalog.config.server,
+                    "storage_path" => &self.catalog.storage_input,
                     "render_scale" => &self.catalog.render_scale_text,
                     "client_id" => &self.catalog.config.microsoft_client_id,
                     "theme_bg" => &self.catalog.config.theme.custom_bg_hex,
@@ -6304,6 +6334,23 @@ impl Launcher {
                 self.catalog.search(&self.home);
             }
             Some(Action::Profile) => self.open_chooser(chooser::Kind::Profile),
+            Some(Action::StoragePaths) => self.open_chooser(chooser::Kind::StoragePaths),
+            Some(Action::ChooseStoragePath(index)) => {
+                let list = crate::ha_launcher::storage::saved();
+                if let Some(target) = list.get(index).cloned() {
+                    let game_home = self.catalog.config.game_home(&self.home);
+                    match crate::ha_launcher::storage::apply(&game_home, &target) {
+                        Ok(message) => {
+                            self.catalog.storage_input = target;
+                            self.catalog.storage_active =
+                                crate::ha_launcher::storage::active_label();
+                            self.catalog.status = message;
+                        }
+                        Err(error) => self.catalog.status = error,
+                    }
+                }
+                self.chooser = None;
+            }
             Some(Action::Renderer) => self.open_chooser(chooser::Kind::Renderer),
             Some(Action::RenderScale) => self.open_chooser(chooser::Kind::RenderScale),
             Some(Action::ChooseRenderScale(scale)) => {
@@ -6387,7 +6434,7 @@ impl Launcher {
                 self.catalog.status = if crate::ha_launcher::platform::open_documents("reports") {
                     "Opened Reports folder in system Files.".into()
                 } else {
-                    "Reports are saved in Starling's diagnostics.".into()
+                    "Reports are saved in Ruster's diagnostics.".into()
                 };
             }
             Some(Action::ToggleOpenDirectly) => {
@@ -6395,11 +6442,11 @@ impl Launcher {
                 self.catalog.config.save(&self.home)?;
                 self.catalog.status = if self.catalog.config.open_directly {
                     format!(
-                        "Starling now opens directly in profile {}. Press Launcher in the H menu or the pause menu to come back.",
+                        "Ruster now opens directly in profile {}. Press Launcher in the H menu or the pause menu to come back.",
                         self.catalog.config.profile + 1
                     )
                 } else {
-                    "Starling opens in the launcher.".into()
+                    "Ruster opens in the launcher.".into()
                 };
             }
             Some(Action::ToggleLauncherAnimations) => {
@@ -6474,8 +6521,7 @@ impl Launcher {
             }
             Some(Action::SetThemeAppearance(appearance)) => {
                 self.catalog.config.theme.appearance = appearance;
-                if self.catalog.config.theme.preset
-                    == crate::ha_launcher::client::ui_theme::ThemePreset::DaylightFrost
+                if self.catalog.config.theme.preset.is_light()
                     && appearance == crate::ha_launcher::client::ui_theme::ThemeAppearance::Dark
                 {
                     self.catalog.config.theme.preset =
@@ -6601,7 +6647,7 @@ impl Launcher {
                 );
                 self.anim.trigger_theme_pulse();
                 self.catalog.config.save(&self.home)?;
-                self.catalog.status = "Theme reset to Horizon default (Obsidian Violet).".into();
+                self.catalog.status = "Theme reset to the default (Amber Sunrise).".into();
             }
             Some(Action::SkipIntro) => {
                 self.anim.intro_done = true;

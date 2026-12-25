@@ -2001,7 +2001,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
         accent,
     );
 
-    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "Starling");
+    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "Ruster");
     let sub_y = top + size * 1.45 + small * 0.6;
     ui.text_centered(
         Face::Mono,
@@ -2099,6 +2099,7 @@ fn wrapping_lines(ui: &Ui, face: Face, size: f32, text: &str, max_w: f32) -> Vec
 #[serde(rename_all = "kebab-case")]
 pub enum ThemePreset {
     #[default]
+    AmberSunrise,
     ObsidianViolet,
     CyberCyan,
     EmeraldForest,
@@ -2110,7 +2111,8 @@ pub enum ThemePreset {
 }
 
 impl ThemePreset {
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
+        Self::AmberSunrise,
         Self::ObsidianViolet,
         Self::CyberCyan,
         Self::EmeraldForest,
@@ -2123,6 +2125,7 @@ impl ThemePreset {
 
     pub fn label(self) -> &'static str {
         match self {
+            Self::AmberSunrise => "Amber Sunrise",
             Self::ObsidianViolet => "Obsidian Violet",
             Self::CyberCyan => "Cyber Cyan",
             Self::EmeraldForest => "Emerald Forest",
@@ -2136,6 +2139,7 @@ impl ThemePreset {
 
     pub fn subtitle(self) -> &'static str {
         match self {
+            Self::AmberSunrise => "Light cream with warm orange",
             Self::ObsidianViolet => "Signature Horizon dark violet",
             Self::CyberCyan => "Deep slate with electric cyan",
             Self::EmeraldForest => "Woodland moss with emerald mint",
@@ -2150,6 +2154,9 @@ impl ThemePreset {
     /// Returns `(bg_rgb, surface_rgb, accent_rgb, grad_start_rgb, grad_mid_rgb, grad_end_rgb, is_light)`
     pub fn palette_rgb(self) -> (u32, u32, u32, u32, u32, u32, bool) {
         match self {
+            Self::AmberSunrise => (
+                0xFFF6EA, 0xFFFFFF, 0xEA7A1F, 0xFFF2DD, 0xFFE5C6, 0xFFD6AC, true,
+            ),
             Self::ObsidianViolet | Self::Custom => (
                 0x13111C, 0x1D192B, 0x9A7BFF, 0x161129, 0x1E1638, 0x0E0C16, false,
             ),
@@ -2172,6 +2179,11 @@ impl ThemePreset {
                 0xF3F1FA, 0xFFFFFF, 0x6750A4, 0xEDE8FA, 0xF5F2FC, 0xE4DDF8, true,
             ),
         }
+    }
+
+    /// A light preset: the appearance stays light whatever the toggle says.
+    pub fn is_light(self) -> bool {
+        matches!(self, Self::AmberSunrise | Self::DaylightFrost)
     }
 }
 
@@ -2248,7 +2260,7 @@ impl GradientDirection {
 
 /// Curated palette swatches for quick one-tap selection in Launcher Settings -> Theme.
 pub const THEME_ACCENT_SWATCHES: [(u32, &str, &str); 8] = [
-    (0x9A7BFF, "#9A7BFF", "Violet"),
+    (0xEA7A1F, "#EA7A1F", "Orange"),
     (0x38BDF8, "#38BDF8", "Cyan"),
     (0x34D399, "#34D399", "Emerald"),
     (0xF87171, "#F87171", "Crimson"),
@@ -2296,16 +2308,16 @@ pub struct LauncherThemeConfig {
 impl Default for LauncherThemeConfig {
     fn default() -> Self {
         Self {
-            preset: ThemePreset::ObsidianViolet,
-            appearance: ThemeAppearance::Dark,
+            preset: ThemePreset::AmberSunrise,
+            appearance: ThemeAppearance::Light,
             background_mode: BackgroundMode::Solid,
-            custom_bg_hex: "#13111C".into(),
-            custom_surface_hex: "#1D192B".into(),
-            custom_accent_hex: "#9A7BFF".into(),
+            custom_bg_hex: "#FFF6EA".into(),
+            custom_surface_hex: "#FFFFFF".into(),
+            custom_accent_hex: "#EA7A1F".into(),
             gradient_direction: GradientDirection::DiagonalDown,
-            gradient_start_hex: "#1A1333".into(),
-            gradient_mid_hex: "#131A2E".into(),
-            gradient_end_hex: "#0D0B14".into(),
+            gradient_start_hex: "#FFF2DD".into(),
+            gradient_mid_hex: "#FFE5C6".into(),
+            gradient_end_hex: "#FFD6AC".into(),
             gradient_mid_pos: 0.50,
             use_three_stops: true,
         }
@@ -2415,22 +2427,22 @@ impl LauncherThemeConfig {
         }
         self.gradient_mid_pos = self.gradient_mid_pos.clamp(0.15, 0.85);
         if parse_hex_color(&self.custom_bg_hex).is_none() {
-            self.custom_bg_hex = "#13111C".into();
+            self.custom_bg_hex = "#FFF6EA".into();
         }
         if parse_hex_color(&self.custom_surface_hex).is_none() {
-            self.custom_surface_hex = "#1D192B".into();
+            self.custom_surface_hex = "#FFFFFF".into();
         }
         if parse_hex_color(&self.custom_accent_hex).is_none() {
-            self.custom_accent_hex = "#9A7BFF".into();
+            self.custom_accent_hex = "#EA7A1F".into();
         }
         if parse_hex_color(&self.gradient_start_hex).is_none() {
-            self.gradient_start_hex = "#1A1333".into();
+            self.gradient_start_hex = "#FFF2DD".into();
         }
         if parse_hex_color(&self.gradient_mid_hex).is_none() {
-            self.gradient_mid_hex = "#131A2E".into();
+            self.gradient_mid_hex = "#FFE5C6".into();
         }
         if parse_hex_color(&self.gradient_end_hex).is_none() {
-            self.gradient_end_hex = "#0D0B14".into();
+            self.gradient_end_hex = "#FFD6AC".into();
         }
     }
 
@@ -2455,15 +2467,22 @@ impl LauncherThemeConfig {
     pub fn resolve(&self) -> ResolvedTheme {
         let (def_bg, def_surf, def_acc, def_gs, def_gm, def_ge, preset_light) =
             self.preset.palette_rgb();
-        let is_light = if self.preset == ThemePreset::DaylightFrost {
+        let is_light = if self.preset.is_light() {
             true
         } else {
             self.appearance == ThemeAppearance::Light || preset_light
         };
+        let warm = self.preset == ThemePreset::AmberSunrise;
+        // The light appearance's own tints: warm cream for Amber Sunrise, cool lavender for others.
+        let (light_bg, light_gs, light_gm, light_ge, light_ink) = if warm {
+            (0xFFF6EA, 0xFFF2DD, 0xFFF8EF, 0xFFE4C4, 0x2B1D12)
+        } else {
+            (0xF3F1FA, 0xEDE8FA, 0xF6F4FC, 0xE3DCF7, 0x1D192B)
+        };
 
         let mut bg_rgb = if self.preset == ThemePreset::Custom {
             parse_hex_color(&self.custom_bg_hex).unwrap_or(def_bg)
-        } else if is_light && self.preset != ThemePreset::DaylightFrost {
+        } else if is_light && !self.preset.is_light() {
             blend_rgb(0xF4F2FA, def_acc, 0.06)
         } else {
             parse_hex_color(&self.custom_bg_hex).unwrap_or(def_bg)
@@ -2471,7 +2490,7 @@ impl LauncherThemeConfig {
 
         // Ensure background matches light/dark appearance mode if user toggled appearance
         if is_light && rgb_luminance(bg_rgb) < 0.45 {
-            bg_rgb = blend_rgb(0xF3F1FA, def_acc, 0.06);
+            bg_rgb = blend_rgb(light_bg, def_acc, 0.06);
         } else if !is_light && rgb_luminance(bg_rgb) > 0.65 {
             bg_rgb = 0x13111C;
         }
@@ -2501,17 +2520,17 @@ impl LauncherThemeConfig {
         let (gs_adj, gm_adj, ge_adj) = if is_light {
             (
                 if rgb_luminance(gs_rgb) < 0.45 {
-                    blend_rgb(0xEDE8FA, accent_rgb, 0.14)
+                    blend_rgb(light_gs, accent_rgb, 0.14)
                 } else {
                     gs_rgb
                 },
                 if rgb_luminance(gm_rgb) < 0.45 {
-                    blend_rgb(0xF6F4FC, accent_rgb, 0.06)
+                    blend_rgb(light_gm, accent_rgb, 0.06)
                 } else {
                     gm_rgb
                 },
                 if rgb_luminance(ge_rgb) < 0.45 {
-                    blend_rgb(0xE3DCF7, accent_rgb, 0.18)
+                    blend_rgb(light_ge, accent_rgb, 0.18)
                 } else {
                     ge_rgb
                 },
@@ -2546,12 +2565,12 @@ impl LauncherThemeConfig {
             blend_rgb(surf_rgb, accent_rgb, 0.24)
         };
         let border_rgb = if is_light {
-            blend_rgb(bg_rgb, 0x1D192B, 0.16)
+            blend_rgb(bg_rgb, light_ink, 0.16)
         } else {
             blend_rgb(surf_rgb, 0xFFFFFF, 0.11)
         };
         let border_strong_rgb = if is_light {
-            blend_rgb(bg_rgb, 0x1D192B, 0.34)
+            blend_rgb(bg_rgb, light_ink, 0.34)
         } else {
             blend_rgb(surf_rgb, 0xFFFFFF, 0.28)
         };
@@ -2560,8 +2579,16 @@ impl LauncherThemeConfig {
         } else {
             0xFFFFFF
         };
-        let text_primary_rgb = if is_light { 0x1A1626 } else { 0xF5F2FC };
-        let text_muted_rgb = if is_light { 0x5E5675 } else { 0xA39BBF };
+        let text_primary_rgb = if is_light {
+            if warm { 0x2B1D12 } else { 0x1A1626 }
+        } else {
+            0xF5F2FC
+        };
+        let text_muted_rgb = if is_light {
+            if warm { 0x6B5A4A } else { 0x5E5675 }
+        } else {
+            0xA39BBF
+        };
 
         // Solid fallback even if gradient mode is active
         let solid_fallback_rgb = if self.background_mode == BackgroundMode::Gradient {
@@ -2856,13 +2883,16 @@ mod tests {
             ..Default::default()
         };
         cfg.sanitize();
-        assert_eq!(cfg.custom_bg_hex, "#13111C");
+        assert_eq!(cfg.custom_bg_hex, "#FFF6EA");
         assert_eq!(cfg.gradient_mid_pos, 0.85);
 
         cfg.apply_preset(ThemePreset::DaylightFrost);
         let light = cfg.resolve();
         assert!(light.is_light);
         assert_ne!(light.bg_solid, light.text_primary);
+        let default_theme = LauncherThemeConfig::default().resolve();
+        assert!(default_theme.is_light, "the default look is light orange");
+        assert_eq!(default_theme.accent, color::hex(0xEA7A1F, 255));
 
         cfg.background_mode = BackgroundMode::Gradient;
         cfg.gradient_direction = GradientDirection::DiagonalDown;

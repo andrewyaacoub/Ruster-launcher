@@ -49,7 +49,10 @@ import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.system.ErrnoException;
 import android.system.Os;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
@@ -164,6 +167,10 @@ public class StarlingActivity extends NativeActivity {
      *  StarlingDev for Starling Dev (build_apk.py --dev) and StarlingPreview for Starling Preview
      *  (--preview), which keep out of the release's. */
     static String sharedFolder(Context context) {
+        String custom = customStorageFolder(context);
+        if (custom != null) {
+            return custom;
+        }
         boolean allowed = Build.VERSION.SDK_INT >= 30
                 ? Environment.isExternalStorageManager()
                 : context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
@@ -174,6 +181,62 @@ public class StarlingActivity extends NativeActivity {
         return allowed
                 ? new File(Environment.getExternalStorageDirectory(), name).getPath()
                 : null;
+    }
+
+    /** The first line of the launcher's storage pointer file, or empty when it is missing. */
+    private static String firstLine(File file) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line = reader.readLine();
+            return line == null ? "" : line.trim();
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    /** The game folder chosen in the launcher's storage location setting, or null for the default.
+     *  The launcher writes files/storage-path.txt; the same folder keeps its own worlds and packs. */
+    private static String customStorageFolder(Context context) {
+        File pointer = new File(context.getFilesDir(), "storage-path.txt");
+        if (!pointer.isFile()) {
+            return null;
+        }
+        String path = firstLine(pointer);
+        if (path.length() <= 1 || !path.startsWith("/") || path.contains("..")
+                || path.indexOf('\n') >= 0 || path.indexOf('\r') >= 0) {
+            return null;
+        }
+        File folder = new File(path);
+        if (folder.exists() && !folder.isDirectory()) {
+            return null;
+        }
+        try {
+            String canonical = folder.getCanonicalPath();
+            // Inside the app's own folders no storage permission is needed.
+            String own = context.getFilesDir().getCanonicalPath();
+            if (canonical.equals(own) || canonical.startsWith(own + "/")) {
+                folder.mkdirs();
+                return canonical;
+            }
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                String ownExternal = external.getCanonicalPath();
+                if (canonical.equals(ownExternal) || canonical.startsWith(ownExternal + "/")) {
+                    folder.mkdirs();
+                    return canonical;
+                }
+            }
+        } catch (IOException e) {
+            return null;
+        }
+        boolean allowed = Build.VERSION.SDK_INT >= 30
+                ? Environment.isExternalStorageManager()
+                : context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        == PackageManager.PERMISSION_GRANTED;
+        if (!allowed) {
+            return null;
+        }
+        folder.mkdirs();
+        return folder.getPath();
     }
 
     public void openDiagnostics() {
