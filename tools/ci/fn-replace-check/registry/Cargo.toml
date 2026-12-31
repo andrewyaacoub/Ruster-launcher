@@ -1,9 +1,0 @@
-[package]
-name = "fnr-registry"
-version = "0.1.0"
-edition = "2024"
-publish = false
-
-[dependencies]
-ruster-mod-api = { path = ".ruster/sdk/api/crates/ruster-mod-api" }
-itoa = "1"

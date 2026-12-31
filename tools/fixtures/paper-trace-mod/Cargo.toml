@@ -1,8 +1,0 @@
-[package]
-name = "paper-trace-mod"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-ruster-mod-api = { path = "../../../crates/ruster-mod-api" }
-serde_json = "1"

@@ -1,7 +1,0 @@
-{
-  "name": "macos",
-  "mac": true,
-  "asset": "ruster-fork-launcher-macos-arm64.zip",
-  "binary": "ruster-fork-launcher",
-  "mac_arch": "arm64"
-}

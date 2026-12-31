@@ -1,5 +1,0 @@
-target/
-.ruster/
-mod.wasm
-# Built by `cargo ruster-mod build --wasm`, which also writes [wasm] into ruster-mod.toml.
-Cargo.lock
